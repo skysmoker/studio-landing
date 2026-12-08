@@ -12,9 +12,15 @@ function pageData() {
   const content = loadContent();
   const images = {};
   for (const [k, v] of Object.entries(content)) {
-    if (v && /\.(jpg|jpeg|png|webp|gif)$/i.test(v)) {
+    if (!v) continue;
+    if (/^https?:\/\//i.test(v)) {
+      images[k] = { src: v, width: 1200, height: 750, alt: '' };
+    } else if (/^[a-z0-9-]+\.svg$/i.test(v)) {
+      // встроенные макеты из /img
+      images[k] = { src: `/img/${v}`, width: 1200, height: 750, alt: '' };
+    } else if (/\.(jpg|jpeg|png|webp|gif)$/i.test(v)) {
       const meta = imageMeta(v);
-      images[k] = { src: `/uploads/${v}`, width: meta.width || 1200, height: meta.height || 800, alt: '' };
+      images[k] = { src: `/uploads/${v}`, width: meta.width || 1200, height: meta.height || 750, alt: '' };
     }
   }
   return {

@@ -5,6 +5,8 @@ node_modules/
 data/*.db
 data/*.db-*
 data/*.log
+data/_shots/
+data/_*.log
 uploads/*
 !uploads/.gitkeep
 *.log

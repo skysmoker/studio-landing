@@ -149,7 +149,7 @@ router.post('/content/image', requireAuth, (req, res) => {
       }
       const old = db.prepare('SELECT value FROM content WHERE key = ?').get(key).value;
       db.prepare("UPDATE content SET value = ?, updated_at = datetime('now') WHERE key = ?").run(filename, key);
-      if (old && old !== filename) deleteImageFile(old);
+      if (old && old !== filename && !/^[a-z0-9-]+\.svg$/i.test(old)) deleteImageFile(old);
       setFlash(req, 'success', 'Изображение загружено.');
     } catch (e) {
       setFlash(req, 'error', e.message);
@@ -162,7 +162,8 @@ router.post('/content/image/delete', requireAuth, (req, res) => {
   const key = String(req.body.key || '');
   const row = db.prepare('SELECT value FROM content WHERE key = ? AND type = ?').get(key, 'image');
   if (row && row.value) {
-    deleteImageFile(row.value);
+    // Загруженные файлы удаляем с диска; встроенные SVG-макеты просто отвязываем
+    if (!/^[a-z0-9-]+\.svg$/i.test(row.value)) deleteImageFile(row.value);
     db.prepare("UPDATE content SET value = '', updated_at = datetime('now') WHERE key = ?").run(key);
     setFlash(req, 'success', 'Изображение удалено.');
   }

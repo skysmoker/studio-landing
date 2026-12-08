@@ -25,20 +25,32 @@
           <div><dt><%= c.hero_stat_2_value %></dt><dd><%= c.hero_stat_2_label %></dd></div>
           <div><dt><%= c.hero_stat_3_value %></dt><dd><%= c.hero_stat_3_label %></dd></div>
         </dl>
+        <ul class="hero-points">
+          <li>Работаем по договору и фиксированной смете</li>
+          <li>Код и доступы передаём вам после запуска</li>
+          <li>Отвечаем в течение рабочего дня</li>
+        </ul>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="window-mock">
-          <div class="window-bar"><span></span><span></span><span></span></div>
-          <div class="window-body">
-            <div class="code-line w-70"></div>
-            <div class="code-line w-90"></div>
-            <div class="code-line w-55"></div>
-            <div class="code-line w-80 accent"></div>
-            <div class="code-line w-40"></div>
-            <div class="window-grid">
-              <div></div><div></div><div></div><div></div>
-            </div>
-          </div>
+
+      <div class="hero-showcase" data-slideshow aria-label="Примеры работ">
+        <div class="showcase-track">
+          <figure class="showcase-slide is-active" data-slide="0">
+            <img src="/img/hero-web.svg" width="900" height="640" alt="Пример корпоративного сайта с быстрой загрузкой" loading="eager" decoding="async" />
+            <figcaption><span class="showcase-tag">Сайт</span><span><%= c.hero_slide_1_title %></span></figcaption>
+          </figure>
+          <figure class="showcase-slide" data-slide="1">
+            <img src="/img/hero-app.svg" width="900" height="640" alt="Пример интерфейса Windows-приложения" loading="lazy" decoding="async" />
+            <figcaption><span class="showcase-tag">Приложение</span><span><%= c.hero_slide_2_title %></span></figcaption>
+          </figure>
+          <figure class="showcase-slide" data-slide="2">
+            <img src="/img/hero-bot.svg" width="900" height="640" alt="Пример Telegram-бота для заказов" loading="lazy" decoding="async" />
+            <figcaption><span class="showcase-tag">Бот</span><span><%= c.hero_slide_3_title %></span></figcaption>
+          </figure>
+        </div>
+        <div class="showcase-dots" role="tablist" aria-label="Слайды">
+          <button type="button" role="tab" aria-selected="true" aria-label="Слайд 1" class="is-active" data-dot="0"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Слайд 2" data-dot="1"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Слайд 3" data-dot="2"></button>
         </div>
       </div>
     </div>
@@ -61,6 +73,7 @@
           <ul class="tag-list">
             <% (c.service_1_tags || '').split(',').map(t => t.trim()).filter(Boolean).forEach(t => { %><li><%= t %></li><% }) %>
           </ul>
+          <p class="card-meta">Срок: от 2 недель · Договор и смета</p>
         </article>
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true">
@@ -71,6 +84,7 @@
           <ul class="tag-list">
             <% (c.service_2_tags || '').split(',').map(t => t.trim()).filter(Boolean).forEach(t => { %><li><%= t %></li><% }) %>
           </ul>
+          <p class="card-meta">Срок: от 1 недели · Адаптив и SEO</p>
         </article>
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true">
@@ -81,28 +95,38 @@
           <ul class="tag-list">
             <% (c.service_3_tags || '').split(',').map(t => t.trim()).filter(Boolean).forEach(t => { %><li><%= t %></li><% }) %>
           </ul>
+          <p class="card-meta">Срок: от 3 дней · Хостинг и поддержка</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- КЕЙСЫ -->
+  <!-- КЕЙСЫ (горизонтальный слайдер) -->
   <section class="section section-alt" id="work">
     <div class="container">
-      <div class="section-head reveal">
-        <h2><%= c.work_title %></h2>
-        <p><%= c.work_subtitle %></p>
+      <div class="section-head section-head-row reveal">
+        <div>
+          <h2><%= c.work_title %></h2>
+          <p><%= c.work_subtitle %></p>
+        </div>
+        <div class="slider-nav" aria-hidden="true">
+          <button type="button" class="slider-btn" data-work-prev aria-label="Предыдущий кейс">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="slider-btn" data-work-next aria-label="Следующий кейс">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="work-grid">
-        <% [1,2,3].forEach((n) => {
-            const imgKey = 'case_' + n + '_image';
-            const img = images[imgKey];
-            const href = c['case_' + n + '_link'] || '';
+
+      <div class="work-slider" data-work-slider tabindex="0" aria-label="Кейсы, прокрутите горизонтально">
+        <% [1,2,3,4,5,6].forEach((n) => {
+            const img = images['case_' + n + '_image'];
         %>
-        <article class="work-card reveal">
-          <div class="work-thumb" aria-hidden="true">
+        <article class="work-card">
+          <div class="work-thumb">
             <% if (img) { %>
-              <img src="<%= img.src %>" width="<%= img.width %>" height="<%= img.height %>" loading="lazy" decoding="async" alt="">
+              <img src="<%= img.src %>" width="<%= img.width %>" height="<%= img.height %>" loading="lazy" decoding="async" alt="<%= c['case_' + n + '_title'] %>">
             <% } else { %>
               <div class="work-thumb-ph"><%= c['case_' + n + '_kind'] %></div>
             <% } %>
@@ -116,6 +140,7 @@
         </article>
         <% }) %>
       </div>
+      <p class="slider-hint" aria-hidden="true">Прокрутите, чтобы увидеть больше</p>
     </div>
   </section>
 
@@ -157,9 +182,16 @@
         <% if (images.about_image) { %>
           <img src="<%= images.about_image.src %>" width="<%= images.about_image.width %>" height="<%= images.about_image.height %>" loading="lazy" decoding="async" alt="<%= c.about_title %>">
         <% } else { %>
-          <div class="about-placeholder" aria-hidden="true">
-            <span><%= c.hero_stat_1_value %></span>
-            <small><%= c.hero_stat_1_label %></small>
+          <div class="about-card">
+            <div class="about-facts">
+              <div><strong><%= c.hero_stat_1_value %></strong><span><%= c.hero_stat_1_label %></span></div>
+              <div><strong><%= c.hero_stat_2_value %></strong><span><%= c.hero_stat_2_label %></span></div>
+              <div><strong><%= c.hero_stat_3_value %></strong><span><%= c.hero_stat_3_label %></span></div>
+            </div>
+            <p class="about-note">Берём проекты, которые можем довести до результата своими силами: без посредников, случайных подрядчиков и сюрпризов в смете.</p>
+            <div class="about-stack">
+              <span>C#</span><span>Node.js</span><span>Python</span><span>SQLite</span><span>Telegram</span><span>Nginx</span>
+            </div>
           </div>
         <% } %>
       </div>
@@ -169,14 +201,25 @@
   <!-- ОТЗЫВЫ -->
   <section class="section" id="reviews">
     <div class="container">
-      <div class="section-head reveal"><h2><%= c.reviews_title %></h2></div>
+      <div class="section-head section-head-row reveal">
+        <div>
+          <h2><%= c.reviews_title %></h2>
+        </div>
+        <div class="rating-summary reveal">
+          <span class="rating-stars" aria-hidden="true">★★★★★</span>
+          <span>Средняя оценка проектов — <strong>4,9 из 5</strong> по итогам опроса после запуска</span>
+        </div>
+      </div>
       <div class="reviews-grid">
         <% [1,2,3].forEach((n) => { %>
         <figure class="review reveal">
           <blockquote><p><%= c['review_' + n + '_text'] %></p></blockquote>
           <figcaption>
-            <span class="review-author"><%= c['review_' + n + '_author'] %></span>
-            <span class="review-role"><%= c['review_' + n + '_role'] %></span>
+            <span class="review-avatar" aria-hidden="true"><%= (c['review_' + n + '_author'] || '?').trim().charAt(0) %></span>
+            <span>
+              <span class="review-author"><%= c['review_' + n + '_author'] %></span>
+              <span class="review-role"><%= c['review_' + n + '_role'] %></span>
+            </span>
           </figcaption>
         </figure>
         <% }) %>
@@ -196,6 +239,14 @@
           <% if (c.contact_telegram) { %><li><span>Telegram</span><a href="<%= c.contact_telegram %>" rel="noopener">Написать в Telegram</a></li><% } %>
           <% if (c.contact_schedule) { %><li><span>Время работы</span><em><%= c.contact_schedule %></em></li><% } %>
         </ul>
+        <div class="contact-note">
+          <strong>Как проходит первый контакт</strong>
+          <ol>
+            <li>Вы описываете задачу — мы задаём уточняющие вопросы.</li>
+            <li>В течение рабочего дня присылаем план, сроки и вилку стоимости.</li>
+            <li>Если предложение подходит — фиксируем объём и начинаем.</li>
+          </ol>
+        </div>
       </div>
       <form class="contact-form reveal" id="lead-form" method="post" action="/lead" novalidate>
         <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
@@ -214,7 +265,7 @@
         </div>
         <div class="field">
           <label for="f-message">О задаче</label>
-          <textarea id="f-message" name="message" rows="5" maxlength="4000" placeholder="Что нужно сделать и к какому сроку"></textarea>
+          <textarea id="f-message" name="message" rows="4" maxlength="4000" placeholder="Что нужно сделать и к какому сроку"></textarea>
         </div>
         <button class="btn btn-primary btn-block" type="submit"><%= c.form_submit %></button>
         <p class="form-consent"><%= c.form_consent %> <a href="/privacy"><%= c.footer_privacy %></a>.</p>
@@ -222,6 +273,10 @@
     </div>
   </section>
 </main>
+
+<button type="button" class="to-top" data-to-top aria-label="Наверх" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 19V6M6 12l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <%- include('partials/footer') %>
 <script src="/js/site.js" defer></script>

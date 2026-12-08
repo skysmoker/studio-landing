@@ -22,7 +22,7 @@
               <label><%= field.label %></label>
               <div class="a-image-row">
                 <% if (hasImg) { %>
-                  <img class="a-thumb" src="/uploads/<%= field.value %>" alt="Превью <%= field.label %>" />
+                  <img class="a-thumb" src="<%= /^[a-z0-9-]+\.svg$/i.test(field.value) ? '/img/' + field.value : '/uploads/' + field.value %>" alt="Превью <%= field.label %>" />
                 <% } else { %>
                   <div class="a-thumb a-thumb-empty">нет</div>
                 <% } %>

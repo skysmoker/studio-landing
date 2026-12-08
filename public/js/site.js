@@ -1,4 +1,4 @@
-// Studio Landing — публичный скрипт (меню, появление блоков, валидация формы)
+// Studio Landing — публичный скрипт (меню, слайдшоу, слайдер, кнопка «наверх», валидация формы)
 (function () {
   document.documentElement.classList.add('js');
   document.body.classList.add('js');
@@ -40,6 +40,73 @@
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  // Hero-слайдшоу
+  var showcase = document.querySelector('[data-slideshow]');
+  if (showcase) {
+    var slides = showcase.querySelectorAll('[data-slide]');
+    var dots = showcase.querySelectorAll('[data-dot]');
+    var index = 0;
+    var timer = null;
+
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === index); });
+      dots.forEach(function (d, k) {
+        d.classList.toggle('is-active', k === index);
+        d.setAttribute('aria-selected', k === index ? 'true' : 'false');
+      });
+    }
+    function start() {
+      if (reduceMotion || timer) return;
+      timer = setInterval(function () { show(index + 1); }, 5000);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    dots.forEach(function (d, k) {
+      d.addEventListener('click', function () { show(k); stop(); start(); });
+    });
+    showcase.addEventListener('mouseenter', stop);
+    showcase.addEventListener('mouseleave', start);
+    showcase.addEventListener('focusin', stop);
+    showcase.addEventListener('focusout', start);
+    show(0);
+    start();
+  }
+
+  // Горизонтальный слайдер кейсов
+  var slider = document.querySelector('[data-work-slider]');
+  if (slider) {
+    var card = slider.querySelector('.work-card');
+    function step() {
+      var gap = parseFloat(getComputedStyle(slider).columnGap || getComputedStyle(slider).gap) || 16;
+      return (card ? card.getBoundingClientRect().width : 320) + gap;
+    }
+    var prev = document.querySelector('[data-work-prev]');
+    var next = document.querySelector('[data-work-next]');
+    if (prev) prev.addEventListener('click', function () { slider.scrollBy({ left: -step(), behavior: reduceMotion ? 'auto' : 'smooth' }); });
+    if (next) next.addEventListener('click', function () { slider.scrollBy({ left: step(), behavior: reduceMotion ? 'auto' : 'smooth' }); });
+
+    function updateHint() {
+      var atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 4;
+      slider.classList.toggle('is-at-end', atEnd);
+    }
+    slider.addEventListener('scroll', updateHint, { passive: true });
+    updateHint();
+  }
+
+  // Кнопка «наверх»
+  var toTop = document.querySelector('[data-to-top]');
+  if (toTop) {
+    var onScroll = function () {
+      toTop.hidden = window.scrollY < 480;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
   // Клиентская валидация формы
   var form = document.getElementById('lead-form');
   if (!form) return;
@@ -48,7 +115,6 @@
     var slot = form.querySelector('[data-error-for="' + input.name + '"]');
     if (slot) slot.textContent = msg || '';
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    if (msg) input.setAttribute('aria-describedby', 'err-' + input.name);
   }
 
   form.addEventListener('submit', function (e) {
