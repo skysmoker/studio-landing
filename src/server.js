@@ -19,6 +19,7 @@ app.set('views', config.viewsDir);
 
 app.use(helmet({
   contentSecurityPolicy: {
+    useDefaults: false,
     directives: {
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'"],
@@ -29,11 +30,14 @@ app.use(helmet({
       frameAncestors: ["'none'"],
       baseUri: ["'self'"],
       formAction: ["'self'"],
+      objectSrc: ["'none'"],
+      // upgrade-insecure-requests только при HTTPS, иначе ломает http-сайт
+      ...(config.siteUrl.startsWith('https://') ? { upgradeInsecureRequests: [] } : {}),
     },
   },
   crossOriginEmbedderPolicy: false,
   referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
-  hsts: config.isProd ? { maxAge: 15552000, includeSubDomains: true } : false,
+  hsts: config.isProd && config.siteUrl.startsWith('https://') ? { maxAge: 15552000, includeSubDomains: true } : false,
 }));
 app.use(morgan(config.isProd ? 'combined' : 'dev'));
 app.use(express.urlencoded({ extended: false, limit: '64kb' }));

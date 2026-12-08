@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { config } from '../config.js';
 import { loadContent } from '../lib/content.js';
 import { getSetting } from '../db.js';
 import { imageMeta } from '../lib/uploads.js';
@@ -87,12 +88,12 @@ router.get('/privacy', (req, res) => {
 
 router.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(
-    `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${req.protocol}://${req.get('host')}/sitemap.xml\n`
+    `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${config.siteUrl}/sitemap.xml\n`
   );
 });
 
 router.get('/sitemap.xml', (req, res) => {
-  const base = `${req.protocol}://${req.get('host')}`;
+  const base = config.siteUrl;
   const urls = ['/', '/privacy'].map(
     (u) => `  <url><loc>${base}${u}</loc><changefreq>monthly</changefreq><priority>${u === '/' ? '1.0' : '0.3'}</priority></url>`
   );
