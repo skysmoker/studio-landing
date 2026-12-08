@@ -1,0 +1,32 @@
+<%- include('_top', { title: 'Обзор' }) %>
+<div class="a-head">
+  <div>
+    <h1>Обзор</h1>
+    <p>Вы вошли как <strong><%= login %></strong>.</p>
+  </div>
+</div>
+
+<div class="a-stats">
+  <div class="a-stat"><span>Новых заявок</span><strong><%= stats.newLeads %></strong></div>
+  <div class="a-stat"><span>Всего заявок</span><strong><%= stats.totalLeads %></strong></div>
+  <div class="a-stat"><span>Не доставлено</span><strong><%= stats.failedDelivery %></strong></div>
+</div>
+
+<div class="a-card">
+  <h2 style="font-size:1.1rem;margin-bottom:0.75rem">Каналы доставки заявок</h2>
+  <p style="margin:0 0 1rem;color:var(--a-ink-soft);font-size:0.92rem">
+    Заявка всегда сначала сохраняется в базе. Затем отправляется по настроенным каналам.
+  </p>
+  <p style="margin:0 0 0.4rem">E-mail: <span class="a-badge <%= channels.email ? 'a-badge-sent' : '' %>"><%= channels.email ? 'настроен' : 'не настроен' %></span></p>
+  <p style="margin:0 0 1.25rem">Telegram: <span class="a-badge <%= channels.telegram ? 'a-badge-sent' : '' %>"><%= channels.telegram ? 'настроен' : 'не настроен' %></span></p>
+  <a class="a-btn" href="/admin/settings">Настроить каналы</a>
+</div>
+
+<div class="a-card" style="margin-top:1.25rem">
+  <h2 style="font-size:1.1rem;margin-bottom:0.75rem">Быстрые ссылки</h2>
+  <p style="margin:0 0 1rem;color:var(--a-ink-soft);font-size:0.92rem">
+    Разметка и порядок блоков на сайте фиксированы — редактируются только тексты, изображения и ссылки.
+  </p>
+  <a class="a-btn" href="/admin/content">Редактировать контент</a>
+</div>
+<%- include('_bottom') %>

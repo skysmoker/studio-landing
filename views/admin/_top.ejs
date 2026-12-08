@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title><%= title %> — Админка</title>
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <header class="a-topbar">
+    <a class="a-brand" href="/admin"><span class="dot"></span>Панель управления</a>
+    <nav class="a-nav" aria-label="Разделы админки">
+      <a href="/admin" class="<%= path === '/admin' || path === '/admin/' ? 'active' : '' %>">Обзор</a>
+      <a href="/admin/content" class="<%= path.startsWith('/admin/content') ? 'active' : '' %>">Контент</a>
+      <a href="/admin/leads" class="<%= path.startsWith('/admin/leads') ? 'active' : '' %>">Заявки</a>
+      <a href="/admin/settings" class="<%= path.startsWith('/admin/settings') ? 'active' : '' %>">Настройки</a>
+    </nav>
+    <div class="a-user">
+      <a href="/" target="_blank" rel="noopener">Сайт ↗</a>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <button class="a-btn a-btn-sm" type="submit">Выйти</button>
+      </form>
+    </div>
+  </header>
+  <main class="a-main">
+    <% if (typeof flash !== 'undefined' && flash) { %>
+      <div class="a-flash a-flash-<%= flash.type %>"><%= flash.text %></div>
+    <% } %>

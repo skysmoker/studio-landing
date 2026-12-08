@@ -1,0 +1,22 @@
+[Unit]
+Description=Studio Landing (Node.js)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/studio-landing
+ExecStart=/usr/bin/node --env-file-if-exists=/var/www/studio-landing/.env src/server.js
+Restart=on-failure
+RestartSec=3
+Environment=NODE_ENV=production
+# Защита файловой системы
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/www/studio-landing/data /var/www/studio-landing/uploads
+
+[Install]
+WantedBy=multi-user.target

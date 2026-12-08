@@ -1,0 +1,42 @@
+<%- include('_top', { title: 'Настройки' }) %>
+<div class="a-head">
+  <div>
+    <h1>Настройки</h1>
+    <p>SEO, получатели заявок и безопасность аккаунта.</p>
+  </div>
+</div>
+
+<form method="post" action="/admin/settings" class="a-card" style="margin-bottom:1.25rem">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <div class="a-fields">
+    <% schema.forEach(function(s) { %>
+      <div class="a-field">
+        <label for="s-<%= s.key %>"><%= s.label %></label>
+        <input id="s-<%= s.key %>" name="<%= s.key %>" type="text" value="<%= values[s.key] || '' %>" />
+      </div>
+    <% }) %>
+  </div>
+  <p style="color:var(--a-muted);font-size:0.82rem;margin:0.75rem 0 0">
+    SMTP: <%= envOverrides.smtp ? 'задан в .env' : 'не задан в .env (настройте переменные SMTP_*)' %>.
+    Telegram-токен: <%= envOverrides.telegramToken ? 'задан в .env' : 'укажите TELEGRAM_BOT_TOKEN в .env' %>.
+    Секреты храните в файле .env, а не в этой форме.
+  </p>
+  <button class="a-btn a-btn-primary" type="submit" style="margin-top:1rem">Сохранить настройки</button>
+</form>
+
+<form method="post" action="/admin/settings/password" class="a-card">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <h2 style="font-size:1.05rem;margin-bottom:0.75rem">Смена пароля</h2>
+  <div class="a-fields">
+    <div class="a-field">
+      <label for="cur">Текущий пароль</label>
+      <input id="cur" name="current_password" type="password" autocomplete="current-password" required />
+    </div>
+    <div class="a-field">
+      <label for="new">Новый пароль (не короче 10 символов)</label>
+      <input id="new" name="new_password" type="password" autocomplete="new-password" minlength="10" required />
+    </div>
+  </div>
+  <button class="a-btn" type="submit" style="margin-top:0.75rem">Обновить пароль</button>
+</form>
+<%- include('_bottom') %>

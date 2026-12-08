@@ -1,0 +1,40 @@
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="<%= c.brand_name %> <%= c.brand_tag %> — на главную">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M10 21V11h5.4a3.3 3.3 0 0 1 0 6.6H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="21.5" cy="19" r="1.6" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name"><%= c.brand_name %></span>
+        <span class="brand-tag"><%= c.brand_tag %></span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#services"><%= c.nav_services %></a>
+      <a href="#work"><%= c.nav_work %></a>
+      <a href="#process"><%= c.nav_process %></a>
+      <a href="#about"><%= c.nav_about %></a>
+      <a href="#contact"><%= c.nav_contacts %></a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="#contact"><%= c.nav_cta %></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <a href="#services"><%= c.nav_services %></a>
+    <a href="#work"><%= c.nav_work %></a>
+    <a href="#process"><%= c.nav_process %></a>
+    <a href="#about"><%= c.nav_about %></a>
+    <a href="#contact"><%= c.nav_contacts %></a>
+    <a class="btn btn-primary" href="#contact"><%= c.nav_cta %></a>
+  </div>
+</header>

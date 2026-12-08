@@ -1,0 +1,79 @@
+<%- include('_top', { title: 'Контент' }) %>
+<div class="a-head">
+  <div>
+    <h1>Контент сайта</h1>
+    <p>Структура и порядок блоков фиксированы. Изменяйте тексты, изображения и ссылки.</p>
+  </div>
+</div>
+
+<form method="post" action="/admin/content">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+  <% groups.forEach(function(group) { %>
+    <details class="a-group" <%= group.section.indexOf('Первый') !== -1 || group.section.indexOf('Бренд') !== -1 ? 'open' : '' %>>
+      <summary><%= group.section %></summary>
+      <div class="a-fields">
+        <% group.fields.forEach(function(field) {
+             const isImage = field.type === 'image';
+             const hasImg = isImage && field.value;
+        %>
+          <% if (isImage) { %>
+            <div class="a-field">
+              <label><%= field.label %></label>
+              <div class="a-image-row">
+                <% if (hasImg) { %>
+                  <img class="a-thumb" src="/uploads/<%= field.value %>" alt="Превью <%= field.label %>" />
+                <% } else { %>
+                  <div class="a-thumb a-thumb-empty">нет</div>
+                <% } %>
+                <div>
+                  <input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif" form="img-<%= field.key %>" aria-label="Загрузить: <%= field.label %>" />
+                  <% if (hasImg) { %>
+                    <button class="a-btn a-btn-danger a-btn-sm" type="submit" form="del-<%= field.key %>" style="margin-top:0.5rem">Удалить</button>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          <% } else { %>
+            <div class="a-field">
+              <label for="field-<%= field.key %>"><%= field.label %></label>
+              <% if (field.type === 'textarea') { %>
+                <textarea id="field-<%= field.key %>" name="field_<%= field.key %>" rows="3"><%= field.value %></textarea>
+              <% } else { %>
+                <input id="field-<%= field.key %>" name="field_<%= field.key %>" type="text" value="<%= field.value %>" />
+              <% } %>
+            </div>
+          <% } %>
+        <% }) %>
+      </div>
+    </details>
+  <% }) %>
+
+  <div style="position:sticky;bottom:0;background:var(--a-bg);padding:1rem 0;display:flex;gap:0.75rem;border-top:1px solid var(--a-line);margin-top:0.5rem">
+    <button class="a-btn a-btn-primary" type="submit">Сохранить тексты</button>
+    <a class="a-btn" href="/" target="_blank" rel="noopener">Открыть сайт</a>
+  </div>
+</form>
+
+<!-- Отдельные формы загрузки/удаления изображений (чтобы не смешивать с текстовой формой) -->
+<% groups.forEach(function(group) { group.fields.forEach(function(field) { if (field.type === 'image') { %>
+  <form id="img-<%= field.key %>" method="post" action="/admin/content/image" enctype="multipart/form-data" hidden>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <input type="hidden" name="key" value="<%= field.key %>" />
+    <input type="hidden" name="return_to" value="/admin/content" />
+  </form>
+  <form id="del-<%= field.key %>" method="post" action="/admin/content/image/delete" hidden>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <input type="hidden" name="key" value="<%= field.key %>" />
+    <input type="hidden" name="return_to" value="/admin/content" />
+  </form>
+<% } }) }) %>
+<script>
+  // Отправляем форму загрузки при выборе файла
+  document.querySelectorAll('input[type="file"][form]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      if (input.files && input.files.length) document.getElementById(input.getAttribute('form')).requestSubmit();
+    });
+  });
+</script>
+<%- include('_bottom') %>

@@ -1,0 +1,17 @@
+<!--
+  СЛОТ ДЛЯ АНАЛИТИКИ. По умолчанию выключен и ничего не загружает.
+  Как включить позже:
+  1) Добавьте в src/lib/content.js в SETTING_SCHEMA или напрямую в настройки удобный вам
+     способ хранения ID счётчика.
+  2) При включении (settings.analytics_enabled = '1' или переменная окружения) вставьте сюда
+     скрипт Яндекс.Метрики / Google Analytics / Plausible. Скрипты подключаются внешние,
+     поэтому при CSP (helmet) в src/server.js добавьте их домен в scriptSrc и connectSrc.
+  3) События, которые стоит отслеживать: отправка формы заявки (submit на #lead-form),
+     клик по телефону/Telegram в блоке контактов.
+-->
+<% if (enabled) { %>
+<script>
+  // window.dataLayer = window.dataLayer || [];
+  // function gtag(){ dataLayer.push(arguments); } gtag('js', new Date());
+</script>
+<% } %>

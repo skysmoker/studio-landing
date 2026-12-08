@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Вход — Админка</title>
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <h1>Вход в панель</h1>
+      <p>Доступ только для администратора сайта.</p>
+      <% if (flash) { %>
+        <div class="a-flash a-flash-<%= flash.type %>"><%= flash.text %></div>
+      <% } %>
+      <form method="post" action="/admin/login">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <input type="hidden" name="next" value="<%= next %>" />
+        <div class="a-field">
+          <label for="login">Логин</label>
+          <input id="login" name="login" type="text" autocomplete="username" required autofocus />
+        </div>
+        <div class="a-field">
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="a-btn a-btn-primary" type="submit">Войти</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
