@@ -537,37 +537,38 @@ p { margin: 0; }
   isolation: isolate;
   padding-block: var(--section-y);
 }
-/* Базовая сетка, как на первом экране, но едва заметная */
-.section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(17, 24, 39, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(17, 24, 39, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-  background-position: -1px -1px;
-  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-}
-/* Свой свет/тень у каждого раздела — блоки не выглядят одинаково */
+/* Три слоя фона у каждого раздела: сетка, точечный растр и световые пятна */
+.section::before,
 .section::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+}
+/* Слой 1 — сетка 72px + мелкий точечный растр 24px, плавно гаснут к краям */
+.section::before {
+  background-image:
+    linear-gradient(rgba(17, 24, 39, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 24, 39, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(17, 24, 39, 0.16) 1px, transparent 1px);
+  background-size: 72px 72px, 72px 72px, 24px 24px;
+  background-position: -1px -1px, -1px -1px, 0 0;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+/* Слой 2 — световые пятна, штриховка и затухание к краям раздела */
+.section::after {
   background: var(--section-glow, none);
 }
-.section-alt { background: var(--c-surface-alt); }
 /* В альтернативных секциях светлая сетка вместо тёмной */
 .section-alt::before {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.75) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.75) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.85) 1px, transparent 1px);
 }
+.section-alt { background: var(--c-surface-alt); }
 /* Отступ под липкой шапкой при переходе по якорям */
 section[id], header[id] { scroll-margin-top: 84px; }
 .section-head { max-width: 62ch; margin-bottom: clamp(2.2rem, 4.5vw, 3.6rem); }
@@ -622,33 +623,46 @@ section[id], header[id] { scroll-margin-top: 84px; }
 .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
 .card-top .card-icon { margin-bottom: 0; }
 .card-index { display: none; }
-/* Чистый фон блока услуг — чтобы карточки «стояли» заметнее */
+/* Услуги: синие пятна сверху справа и снизу слева, тонкая дуга-окружность */
 .section-services {
   --section-glow:
-    radial-gradient(38% 45% at 100% 0%, rgba(37, 99, 235, 0.10), transparent 70%),
-    radial-gradient(30% 40% at 0% 100%, rgba(37, 99, 235, 0.05), transparent 70%);
+    radial-gradient(38% 45% at 100% 0%, rgba(37, 99, 235, 0.12), transparent 70%),
+    radial-gradient(30% 40% at 0% 100%, rgba(37, 99, 235, 0.06), transparent 70%),
+    radial-gradient(circle at 108% 118%, transparent 27%, rgba(37, 99, 235, 0.10) 27.3%, transparent 27.9%),
+    radial-gradient(circle at -8% -18%, transparent 24%, rgba(37, 99, 235, 0.08) 24.3%, transparent 24.9%);
 }
-/* Кейсы: лёгкая тёплая подложка, сетка читается сильнее */
+/* Кейсы: тёплая подложка, светлая сетка, диагональная штриховка в правом нижнем углу */
 #work {
   --section-glow:
     linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.35)),
-    radial-gradient(45% 45% at 90% 100%, rgba(37, 99, 235, 0.07), transparent 70%);
+    radial-gradient(45% 45% at 90% 100%, rgba(37, 99, 235, 0.08), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(17, 24, 39, 0.035) 0 1px, transparent 1px 9px);
+  background-size: auto, auto, 260px 260px;
+  background-position: 0 0, 0 0, 100% 100%;
+  background-repeat: no-repeat;
 }
-/* Процесс: тонкая вертикальная «линейка» слева, как в технической схеме */
+/* Процесс: вертикальная линейка слева + пунктирный маршрут сверху */
 #process {
   --section-glow:
-    linear-gradient(90deg, rgba(37, 99, 235, 0.06), transparent 18%),
-    radial-gradient(50% 40% at 50% 0%, rgba(37, 99, 235, 0.05), transparent 70%);
+    linear-gradient(90deg, rgba(37, 99, 235, 0.07), transparent 18%),
+    radial-gradient(50% 40% at 50% 0%, rgba(37, 99, 235, 0.06), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(37, 99, 235, 0.16) 0 6px, transparent 6px 16px);
+  background-size: auto, auto, 100% 1px;
+  background-position: 0 0, 0 0, 0 0;
+  background-repeat: no-repeat;
 }
 /* О студии: глубокий синий свет справа — под тёмную карточку */
 #about {
   --section-glow:
-    radial-gradient(50% 60% at 95% 50%, rgba(37, 99, 235, 0.14), transparent 70%);
+    radial-gradient(50% 60% at 95% 50%, rgba(37, 99, 235, 0.16), transparent 70%),
+    radial-gradient(circle at 0% 110%, transparent 22%, rgba(37, 99, 235, 0.09) 22.3%, transparent 22.9%);
 }
-/* Отзывы: мягкая подсветка по центру */
+/* Отзывы: мягкая подсветка по центру и едва заметные кавычки-круги */
 #reviews {
   --section-glow:
-    radial-gradient(60% 50% at 50% 100%, rgba(37, 99, 235, 0.06), transparent 70%);
+    radial-gradient(60% 50% at 50% 100%, rgba(37, 99, 235, 0.07), transparent 70%),
+    radial-gradient(circle at 12% 8%, transparent 9%, rgba(37, 99, 235, 0.10) 9.2%, transparent 9.6%),
+    radial-gradient(circle at 88% 14%, transparent 6%, rgba(37, 99, 235, 0.08) 6.2%, transparent 6.6%);
 }
 .card p { color: var(--c-ink-soft); font-size: 0.95rem; line-height: 1.6; }
 .tag-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.2rem 0 0; }
@@ -905,9 +919,11 @@ section[id], header[id] { scroll-margin-top: 84px; }
 .form-assurance li { display: flex; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: var(--c-ink-muted); }
 .form-assurance li::before { content: "✓"; color: var(--c-accent); font-weight: 700; }
 
-/* --- Contact --- */
+/* Контакты: свет в левом верхнем углу и пунктирная дуга справа */
 .section-contact {
-  --section-glow: radial-gradient(40% 70% at 0% 0%, rgba(37, 99, 235, 0.10), transparent 70%);
+  --section-glow:
+    radial-gradient(40% 70% at 0% 0%, rgba(37, 99, 235, 0.11), transparent 70%),
+    radial-gradient(circle at 112% 30%, transparent 30%, rgba(37, 99, 235, 0.09) 30.25%, transparent 30.7%);
   border-top: 1px solid var(--c-line);
 }
 .contact-grid { display: grid; gap: 2.5rem; }
