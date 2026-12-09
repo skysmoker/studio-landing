@@ -94,6 +94,7 @@ const ASSET_VERSION = computeAssetVersion();
 app.use((req, res, next) => {
   res.locals.siteUrl = config.siteUrl;
   res.locals.assetVersion = ASSET_VERSION;
+  res.locals.buildVersion = config.build;
   res.locals.year = new Date().getFullYear();
   res.locals.isAdmin = Boolean(req.session?.userId);
   res.locals.path = req.path;
@@ -131,7 +132,7 @@ function ensureDbReady() {
 ensureDbReady();
 
 const server = app.listen(config.port, () => {
-  console.log(`Server started on http://localhost:${config.port}`);
+  console.log(`Server started on http://localhost:${config.port} (build ${config.build}, assets ${ASSET_VERSION})`);
 });
 
 function shutdown(signal) {
