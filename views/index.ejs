@@ -13,7 +13,10 @@
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow"><%= c.hero_eyebrow %></p>
+        <div class="hero-head">
+          <p class="eyebrow"><%= c.hero_eyebrow %></p>
+          <p class="hero-stamp" aria-hidden="true"><span class="hero-stamp-label">Разработка под ключ</span><span class="hero-stamp-dot"></span><span>Москва · удалённо</span></p>
+        </div>
         <h1 class="hero-title"><% const ht = c.hero_title; const hm = ht.match(/(сайты и Telegram-боты|Telegram-боты|сайты)/i); if (hm) { %><%- ht.slice(0, hm.index) %><span class="hl"><%= hm[0] %></span><%- ht.slice(hm.index + hm[0].length) %><% } else { %><%= ht %><% } %></h1>
         <p class="hero-subtitle"><%= c.hero_subtitle %></p>
         <div class="hero-cta">
@@ -33,6 +36,11 @@
       </div>
 
       <div class="hero-showcase" data-slideshow aria-label="Примеры работ">
+        <div class="showcase-labels" aria-hidden="true">
+          <span class="showcase-label showcase-label--site">Сайт</span>
+          <span class="showcase-label showcase-label--app">Приложение</span>
+          <span class="showcase-label showcase-label--bot">Бот</span>
+        </div>
         <div class="showcase-track">
           <figure class="showcase-slide is-active" data-slide="0">
             <img src="/img/hero-web.svg" width="900" height="640" alt="Пример корпоративного сайта с быстрой загрузкой" loading="eager" decoding="async" />
@@ -52,6 +60,7 @@
             <button type="button" role="tab" aria-selected="false" aria-label="Слайд 3" data-dot="2"></button>
           </div>
         </div>
+        <p class="showcase-caption">Три направления — один подход: сначала задача, потом код.</p>
       </div>
     </div>
 
