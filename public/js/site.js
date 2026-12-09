@@ -45,6 +45,8 @@
   if (showcase) {
     var slides = showcase.querySelectorAll('[data-slide]');
     var dots = showcase.querySelectorAll('[data-dot]');
+    var urlBar = showcase.querySelector('[data-showcase-url]');
+    var urls = ['studio — сайт · главная', 'studio — приложение · рабочая область', 'studio — бот · заказы'];
     var index = 0;
     var timer = null;
 
@@ -55,6 +57,7 @@
         d.classList.toggle('is-active', k === index);
         d.setAttribute('aria-selected', k === index ? 'true' : 'false');
       });
+      if (urlBar) urlBar.textContent = urls[index] || '';
     }
     function start() {
       if (reduceMotion || timer) return;
@@ -138,26 +141,6 @@
       if (slider.scrollLeft >= loop - 1) jumpTo(slider.scrollLeft - loop);
       else if (slider.scrollLeft <= 1) jumpTo(slider.scrollLeft + loop);
     }, { passive: true });
-  }
-
-  // Кнопка «наверх»
-  var toTop = document.querySelector('[data-to-top]');
-  if (toTop) {
-    var onScroll = function () {
-      toTop.hidden = window.scrollY < 480;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    toTop.addEventListener('click', function () {
-      // Без scroll-behavior: smooth: длинный плавный скролл со страницы ниже
-      // последней секции останавливался на границе раздела «Контакты».
-      var root = document.scrollingElement || document.documentElement;
-      var prev = root.style.scrollBehavior;
-      root.style.scrollBehavior = 'auto';
-      root.scrollTop = 0;
-      window.scrollTo(0, 0);
-      root.style.scrollBehavior = prev;
-    });
   }
 
   // Клиентская валидация формы

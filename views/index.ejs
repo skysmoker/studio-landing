@@ -11,12 +11,12 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-head">
+      <p class="eyebrow"><%= c.hero_eyebrow %></p>
+      <p class="hero-stamp" aria-hidden="true"><span class="hero-stamp-label">Разработка под ключ</span><span class="hero-stamp-dot"></span><span>Москва · удалённо</span></p>
+    </div>
     <div class="container hero-inner">
       <div class="hero-copy">
-        <div class="hero-head">
-          <p class="eyebrow"><%= c.hero_eyebrow %></p>
-          <p class="hero-stamp" aria-hidden="true"><span class="hero-stamp-label">Разработка под ключ</span><span class="hero-stamp-dot"></span><span>Москва · удалённо</span></p>
-        </div>
         <h1 class="hero-title"><% const ht = c.hero_title; const hm = ht.match(/(сайты и Telegram-боты|Telegram-боты|сайты)/i); if (hm) { %><%- ht.slice(0, hm.index) %><span class="hl"><%= hm[0] %></span><%- ht.slice(hm.index + hm[0].length) %><% } else { %><%= ht %><% } %></h1>
         <p class="hero-subtitle"><%= c.hero_subtitle %></p>
         <div class="hero-cta">
@@ -36,31 +36,42 @@
       </div>
 
       <div class="hero-showcase" data-slideshow aria-label="Примеры работ">
-        <div class="showcase-labels" aria-hidden="true">
-          <span class="showcase-label showcase-label--site">Сайт</span>
-          <span class="showcase-label showcase-label--app">Приложение</span>
-          <span class="showcase-label showcase-label--bot">Бот</span>
-        </div>
-        <div class="showcase-track">
-          <figure class="showcase-slide is-active" data-slide="0">
-            <img src="/img/hero-web.svg" width="900" height="640" alt="Пример корпоративного сайта с быстрой загрузкой" loading="eager" decoding="async" />
-            <figcaption><span class="showcase-tag">Сайт</span><span><%= c.hero_slide_1_title %></span></figcaption>
-          </figure>
-          <figure class="showcase-slide" data-slide="1">
-            <img src="/img/hero-app.svg" width="900" height="640" alt="Пример интерфейса Windows-приложения" loading="lazy" decoding="async" />
-            <figcaption><span class="showcase-tag">Приложение</span><span><%= c.hero_slide_2_title %></span></figcaption>
-          </figure>
-          <figure class="showcase-slide" data-slide="2">
-            <img src="/img/hero-bot.svg" width="900" height="640" alt="Пример Telegram-бота для заказов" loading="lazy" decoding="async" />
-            <figcaption><span class="showcase-tag">Бот</span><span><%= c.hero_slide_3_title %></span></figcaption>
-          </figure>
-          <div class="showcase-dots" role="tablist" aria-label="Слайды">
-            <button type="button" role="tab" aria-selected="true" aria-label="Слайд 1" class="is-active" data-dot="0"></button>
-            <button type="button" role="tab" aria-selected="false" aria-label="Слайд 2" data-dot="1"></button>
-            <button type="button" role="tab" aria-selected="false" aria-label="Слайд 3" data-dot="2"></button>
+        <div class="showcase-frame">
+          <div class="showcase-bar" aria-hidden="true">
+            <span class="showcase-bar-dots"><span></span><span></span><span></span></span>
+            <span class="showcase-bar-url" data-showcase-url>studio — сайт · главная</span>
+          </div>
+          <div class="showcase-track">
+            <figure class="showcase-slide is-active" data-slide="0">
+              <img src="/img/hero-web.svg" width="900" height="640" alt="Пример корпоративного сайта с быстрой загрузкой" loading="eager" decoding="async" />
+              <figcaption><span class="showcase-tag">Сайт</span><span><%= c.hero_slide_1_title %></span></figcaption>
+            </figure>
+            <figure class="showcase-slide" data-slide="1">
+              <img src="/img/hero-app.svg" width="900" height="640" alt="Пример интерфейса Windows-приложения" loading="lazy" decoding="async" />
+              <figcaption><span class="showcase-tag">Приложение</span><span><%= c.hero_slide_2_title %></span></figcaption>
+            </figure>
+            <figure class="showcase-slide" data-slide="2">
+              <img src="/img/hero-bot.svg" width="900" height="640" alt="Пример Telegram-бота для заказов" loading="lazy" decoding="async" />
+              <figcaption><span class="showcase-tag">Бот</span><span><%= c.hero_slide_3_title %></span></figcaption>
+            </figure>
+            <div class="showcase-dots" role="tablist" aria-label="Слайды">
+              <button type="button" role="tab" aria-selected="true" aria-label="Слайд 1" class="is-active" data-dot="0"></button>
+              <button type="button" role="tab" aria-selected="false" aria-label="Слайд 2" data-dot="1"></button>
+              <button type="button" role="tab" aria-selected="false" aria-label="Слайд 3" data-dot="2"></button>
+            </div>
           </div>
         </div>
-        <p class="showcase-caption">Три направления — один подход: сначала задача, потом код.</p>
+        <div class="showcase-switcher" role="tablist" aria-label="Направления">
+          <button type="button" role="tab" aria-selected="true" class="is-active" data-dot="0">Сайты</button>
+          <button type="button" role="tab" aria-selected="false" data-dot="1">Приложения</button>
+          <button type="button" role="tab" aria-selected="false" data-dot="2">Telegram-боты</button>
+        </div>
+        <p class="showcase-caption">Показываем примеры работ в трёх направлениях — от лендинга до десктопной программы.</p>
+        <ul class="showcase-facts">
+          <li>Срок типового проекта <span><%= c.hero_stat_3_value %></span></li>
+          <li>Смета до старта <span>фиксированная</span></li>
+          <li>Поддержка после запуска <span>по договору</span></li>
+        </ul>
       </div>
     </div>
 
@@ -322,10 +333,6 @@
     </div>
   </section>
 </main>
-
-<button type="button" class="to-top" data-to-top aria-label="Наверх" title="Наверх" hidden>
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
 
 <%- include('partials/footer') %>
 <script src="/js/site.js?v=<%= assetVersion %>" defer></script>
