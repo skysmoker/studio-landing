@@ -14,7 +14,7 @@
     <div class="container hero-inner">
       <div class="hero-copy">
         <p class="eyebrow"><%= c.hero_eyebrow %></p>
-        <h1 class="hero-title"><%= c.hero_title %></h1>
+        <h1 class="hero-title"><% const ht = c.hero_title; const hm = ht.match(/(сайты и Telegram-боты|Telegram-боты|сайты)/i); if (hm) { %><%- ht.slice(0, hm.index) %><span class="hl"><%= hm[0] %></span><%- ht.slice(hm.index + hm[0].length) %><% } else { %><%= ht %><% } %></h1>
         <p class="hero-subtitle"><%= c.hero_subtitle %></p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#contact"><%= c.hero_cta_primary %></a>
@@ -130,6 +130,7 @@
         <% slides.forEach(({ n, clone, img }) => { %>
         <article class="work-card"<%= clone ? ' data-clone aria-hidden="true"' : '' %>>
           <div class="work-thumb">
+            <span class="work-num" aria-hidden="true"><%= String(n).padStart(2, '0') %></span>
             <% if (img) { %>
               <img src="<%= img.src %>" width="<%= img.width %>" height="<%= img.height %>" loading="lazy" decoding="async" alt="<%= clone ? '' : c['case_' + n + '_title'] %>">
             <% } else { %>
