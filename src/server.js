@@ -1,8 +1,10 @@
 import express from 'express';
 import session from 'express-session';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import path from 'node:path';
 import { config } from './config.js';
 import { db } from './db.js';
 import { ensureContentSeeded, ensureSettingsSeeded } from './lib/content.js';
@@ -67,9 +69,31 @@ app.use(session({
   },
 }));
 
+// Версия статики для сброса кэша браузера: считается один раз при старте
+// от содержимого CSS и JS. Меняется только при реальной правке файлов,
+// поэтому CSS/JS кэшируются, но новая версия подхватывается сразу.
+function computeAssetVersion() {
+  const hash = crypto.createHash('sha1');
+  const files = [
+    path.join(config.publicDir, 'css', 'site.css'),
+    path.join(config.publicDir, 'css', 'admin.css'),
+    path.join(config.publicDir, 'js', 'site.js'),
+  ];
+  for (const file of files) {
+    try {
+      hash.update(fs.readFileSync(file));
+    } catch {
+      // файла нет — пропускаем, версия соберётся из остальных
+    }
+  }
+  return hash.digest('hex').slice(0, 10);
+}
+const ASSET_VERSION = computeAssetVersion();
+
 // Общие данные шаблонов
 app.use((req, res, next) => {
   res.locals.siteUrl = config.siteUrl;
+  res.locals.assetVersion = ASSET_VERSION;
   res.locals.year = new Date().getFullYear();
   res.locals.isAdmin = Boolean(req.session?.userId);
   res.locals.path = req.path;
