@@ -120,13 +120,16 @@
       </div>
 
       <div class="work-slider" data-work-slider tabindex="0" aria-label="Кейсы, прокрутите горизонтально">
-        <% [1,2,3,4,5,6].forEach((n) => {
-            const img = images['case_' + n + '_image'];
+        <%
+          const cases = [1,2,3,4,5,6];
+          const caseCard = (n, clone) => ({ n, clone, img: images['case_' + n + '_image'] });
+          const slides = [...cases.map((n) => caseCard(n, false)), ...cases.map((n) => caseCard(n, true))];
         %>
-        <article class="work-card">
+        <% slides.forEach(({ n, clone, img }) => { %>
+        <article class="work-card"<%= clone ? ' data-clone aria-hidden="true"' : '' %>>
           <div class="work-thumb">
             <% if (img) { %>
-              <img src="<%= img.src %>" width="<%= img.width %>" height="<%= img.height %>" loading="lazy" decoding="async" alt="<%= c['case_' + n + '_title'] %>">
+              <img src="<%= img.src %>" width="<%= img.width %>" height="<%= img.height %>" loading="lazy" decoding="async" alt="<%= clone ? '' : c['case_' + n + '_title'] %>">
             <% } else { %>
               <div class="work-thumb-ph"><%= c['case_' + n + '_kind'] %></div>
             <% } %>
@@ -140,7 +143,7 @@
         </article>
         <% }) %>
       </div>
-      <p class="slider-hint" aria-hidden="true">Прокрутите, чтобы увидеть больше</p>
+      <p class="slider-hint" aria-hidden="true">Кейсы листаются по кругу — стрелками или свайпом</p>
     </div>
   </section>
 
