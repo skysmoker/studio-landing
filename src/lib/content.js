@@ -19,7 +19,7 @@ export const CONTENT_SCHEMA = [
   {
     section: 'Первый экран (hero)',
     fields: [
-      { key: 'hero_eyebrow', type: 'text', label: 'Надзаголовок', value: 'Студия разработки · 2024' },
+      { key: 'hero_eyebrow', type: 'text', label: 'Надзаголовок', value: 'Windows · Сайты · Telegram-боты' },
       { key: 'hero_title', type: 'text', label: 'Заголовок H1', value: 'Делаем Windows-приложения, сайты и Telegram-боты' },
       { key: 'hero_subtitle', type: 'textarea', label: 'Подзаголовок', value: 'Небольшая студия из четырёх человек. Берём проекты, которые можно довести до работающего продукта, а не до макета на презентации.' },
       { key: 'hero_cta_primary', type: 'text', label: 'Главная кнопка', value: 'Оставить заявку' },
@@ -30,7 +30,6 @@ export const CONTENT_SCHEMA = [
       { key: 'hero_stat_2_label', type: 'text', label: 'Показатель 2 — подпись', value: 'в промышленной разработке' },
       { key: 'hero_stat_3_value', type: 'text', label: 'Показатель 3 — значение', value: '4–6 нед.' },
       { key: 'hero_stat_3_label', type: 'text', label: 'Показатель 3 — подпись', value: 'типичный срок MVP' },
-      { key: 'hero_image', type: 'image', label: 'Изображение на первом экране (необязательно)', value: '' },
       { key: 'hero_slide_1_title', type: 'text', label: 'Слайд 1 — подпись', value: 'Сайты, которые грузятся быстрее, чем открывается почта' },
       { key: 'hero_slide_2_title', type: 'text', label: 'Слайд 2 — подпись', value: 'Windows-приложения для рабочих процессов' },
       { key: 'hero_slide_3_title', type: 'text', label: 'Слайд 3 — подпись', value: 'Telegram-боты, которые не теряют заявки' },

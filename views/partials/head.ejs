@@ -27,10 +27,11 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
 
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
+  <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="preload" href="/css/site.css?v=<%= assetVersion %>" as="style" />
   <link rel="stylesheet" href="/css/site.css?v=<%= assetVersion %>" />
   <%- include('analytics-slot', { enabled: typeof analyticsEnabled !== 'undefined' && analyticsEnabled }) %>
 </head>
 <body data-page="<%= typeof pageId !== 'undefined' ? pageId : '' %>">
+<a class="skip-link" href="#main">Перейти к содержимому</a>

@@ -16,11 +16,10 @@
       <% if (c.contact_email) { %><a href="mailto:<%= c.contact_email %>"><%= c.contact_email %></a><% } %>
       <% if (c.contact_phone) { %><a href="tel:<%= c.contact_phone.replace(/[^+\d]/g, '') %>"><%= c.contact_phone %></a><% } %>
       <% if (c.contact_telegram) { %><a href="<%= c.contact_telegram %>" rel="noopener">Telegram</a><% } %>
-      <a href="/privacy"><%= c.footer_privacy %></a>
     </div>
   </div>
   <div class="container footer-bottom">
     <span>&copy; <%= year %> <%= c.footer_copy %></span>
-    <span class="footer-build">версия <%= buildVersion %> · стили <%= assetVersion %></span>
+    <a class="footer-privacy" href="/privacy"><%= c.footer_privacy %></a>
   </div>
 </footer>
