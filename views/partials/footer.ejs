@@ -3,15 +3,20 @@
     <div class="footer-brand">
       <span class="brand-name"><%= c.brand_name %></span>
       <p><%= c.footer_text %></p>
+      <a class="btn btn-primary btn-sm footer-cta" href="#contact"><%= c.nav_cta %></a>
     </div>
     <div class="footer-links">
       <a href="/#services">Услуги</a>
       <a href="/#work">Кейсы</a>
       <a href="/#process">Процесс</a>
+      <a href="/#about">О студии</a>
       <a href="/#contact">Контакты</a>
-      <a href="/privacy"><%= c.footer_privacy %></a>
+    </div>
+    <div class="footer-links">
       <% if (c.contact_email) { %><a href="mailto:<%= c.contact_email %>"><%= c.contact_email %></a><% } %>
+      <% if (c.contact_phone) { %><a href="tel:<%= c.contact_phone.replace(/[^+\d]/g, '') %>"><%= c.contact_phone %></a><% } %>
       <% if (c.contact_telegram) { %><a href="<%= c.contact_telegram %>" rel="noopener">Telegram</a><% } %>
+      <a href="/privacy"><%= c.footer_privacy %></a>
     </div>
   </div>
   <div class="container footer-bottom">

@@ -10,32 +10,31 @@
 <main id="main">
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="container hero-head">
-      <p class="eyebrow"><%= c.hero_eyebrow %></p>
-      <p class="hero-stamp" aria-hidden="true"><span class="hero-stamp-label">Разработка под ключ</span><span class="hero-stamp-dot"></span><span>Москва · удалённо</span></p>
+    <div class="hero-bg" aria-hidden="true">
+      <span class="hero-blob hero-blob--a"></span>
+      <span class="hero-blob hero-blob--b"></span>
+      <span class="hero-grid"></span>
     </div>
     <div class="container hero-inner">
       <div class="hero-copy">
+        <p class="badge"><span class="badge-dot" aria-hidden="true"></span><%= c.hero_eyebrow %></p>
         <h1 class="hero-title"><% const ht = c.hero_title; const hm = ht.match(/(сайты и Telegram-боты|Telegram-боты|сайты)/i); if (hm) { %><%- ht.slice(0, hm.index) %><span class="hl"><%= hm[0] %></span><%- ht.slice(hm.index + hm[0].length) %><% } else { %><%= ht %><% } %></h1>
         <p class="hero-subtitle"><%= c.hero_subtitle %></p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#contact"><%= c.hero_cta_primary %></a>
-          <a class="btn btn-ghost" href="#work"><%= c.hero_cta_secondary %></a>
+          <a class="btn btn-primary btn-lg" href="#contact"><%= c.hero_cta_primary %>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-soft btn-lg" href="#work"><%= c.hero_cta_secondary %></a>
         </div>
-        <dl class="stats">
-          <div><dt><%= c.hero_stat_1_value %></dt><dd><%= c.hero_stat_1_label %></dd></div>
-          <div><dt><%= c.hero_stat_2_value %></dt><dd><%= c.hero_stat_2_label %></dd></div>
-          <div><dt><%= c.hero_stat_3_value %></dt><dd><%= c.hero_stat_3_label %></dd></div>
-        </dl>
         <ul class="hero-points">
-          <li>Работаем по договору и фиксированной смете</li>
-          <li>Код и доступы передаём вам после запуска</li>
-          <li>Отвечаем в течение рабочего дня</li>
+          <li>Договор и фиксированная смета</li>
+          <li>Код и доступы передаём вам</li>
+          <li>Ответ в течение рабочего дня</li>
         </ul>
       </div>
 
       <div class="hero-showcase" data-slideshow aria-label="Примеры работ">
+        <div class="showcase-glow" aria-hidden="true"></div>
         <div class="showcase-frame">
           <div class="showcase-bar" aria-hidden="true">
             <span class="showcase-bar-dots"><span></span><span></span><span></span></span>
@@ -66,45 +65,36 @@
           <button type="button" role="tab" aria-selected="false" data-dot="1">Приложения</button>
           <button type="button" role="tab" aria-selected="false" data-dot="2">Telegram-боты</button>
         </div>
-        <p class="showcase-caption">Показываем примеры работ в трёх направлениях — от лендинга до десктопной программы.</p>
-        <ul class="showcase-facts">
-          <li>Срок типового проекта <span><%= c.hero_stat_3_value %></span></li>
-          <li>Смета до старта <span>фиксированная</span></li>
-          <li>Поддержка после запуска <span>по договору</span></li>
-        </ul>
+        <div class="showcase-chips" aria-hidden="true">
+          <span class="showcase-chip"><b>Срок</b> <%= c.hero_stat_3_value %></span>
+          <span class="showcase-chip"><b>Смета</b> фиксированная</span>
+          <span class="showcase-chip"><b>Поддержка</b> по договору</span>
+        </div>
       </div>
     </div>
 
     <div class="container">
-      <section class="hero-band">
-        <dl class="hero-band-facts">
-          <div><dt><%= c.hero_stat_1_value %></dt><dd><%= c.hero_stat_1_label %></dd></div>
-          <div><dt><%= c.hero_stat_2_value %></dt><dd><%= c.hero_stat_2_label %></dd></div>
-          <div><dt><%= c.hero_stat_3_value %></dt><dd><%= c.hero_stat_3_label %></dd></div>
-        </dl>
-        <p class="hero-band-text">Небольшая команда · договор и фиксированная смета · код и доступы передаём вам</p>
-        <a class="hero-band-arrow" href="#services" aria-label="Перейти к услугам">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </section>
+      <dl class="trust-strip">
+        <div><dt><%= c.hero_stat_1_value %></dt><dd><%= c.hero_stat_1_label %></dd></div>
+        <div><dt><%= c.hero_stat_2_value %></dt><dd><%= c.hero_stat_2_label %></dd></div>
+        <div><dt><%= c.hero_stat_3_value %></dt><dd><%= c.hero_stat_3_label %></dd></div>
+        <div class="trust-strip-note"><dt>Работаем по договору</dt><dd>Небольшая команда · код и доступы передаём вам</dd></div>
+      </dl>
     </div>
   </section>
 
   <!-- УСЛУГИ -->
-  <section class="section section-services" id="services">
+  <section class="section" id="services">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow"><span class="eyebrow-num">01</span>Услуги</p>
+        <p class="eyebrow">Услуги</p>
         <h2><%= c.services_title %></h2>
         <p><%= c.services_subtitle %></p>
       </div>
       <div class="cards-grid">
-        <article class="card reveal">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><rect x="2.5" y="4" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </div>
-            <span class="card-index" aria-hidden="true"></span>
+        <article class="card card--accent reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><rect x="2.5" y="4" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </div>
           <h3><%= c.service_1_title %></h3>
           <p><%= c.service_1_text %></p>
@@ -114,11 +104,8 @@
           <p class="card-meta">Срок: от 2 недель · Договор и смета</p>
         </article>
         <article class="card reveal">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 12h18.8M12 2.5c2.6 3 3.9 6.1 3.9 9.5S14.6 18.5 12 21.5C9.4 18.5 8.1 15.4 8.1 12S9.4 5.5 12 2.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
-            </div>
-            <span class="card-index" aria-hidden="true"></span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 12h18.8M12 2.5c2.6 3 3.9 6.1 3.9 9.5S14.6 18.5 12 21.5C9.4 18.5 8.1 15.4 8.1 12S9.4 5.5 12 2.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
           </div>
           <h3><%= c.service_2_title %></h3>
           <p><%= c.service_2_text %></p>
@@ -128,11 +115,8 @@
           <p class="card-meta">Срок: от 1 недели · Адаптив и SEO</p>
         </article>
         <article class="card reveal">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M21 5.5 3.5 12.2l5.2 2.1 2 5.6L21 5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.7 14.3 4.4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </div>
-            <span class="card-index" aria-hidden="true"></span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M21 5.5 3.5 12.2l5.2 2.1 2 5.6L21 5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.7 14.3 4.4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </div>
           <h3><%= c.service_3_title %></h3>
           <p><%= c.service_3_text %></p>
@@ -146,11 +130,11 @@
   </section>
 
   <!-- КЕЙСЫ (горизонтальный слайдер) -->
-  <section class="section section-alt" id="work">
+  <section class="section section-tint" id="work">
     <div class="container">
       <div class="section-head section-head-row reveal">
         <div>
-          <p class="eyebrow"><span class="eyebrow-num">02</span>Кейсы</p>
+          <p class="eyebrow">Кейсы</p>
           <h2><%= c.work_title %></h2>
           <p><%= c.work_subtitle %></p>
         </div>
@@ -173,19 +157,18 @@
         <% slides.forEach(({ n, clone, img }) => { %>
         <article class="work-card"<%= clone ? ' data-clone aria-hidden="true"' : '' %>>
           <div class="work-thumb">
-            <span class="work-num" aria-hidden="true"></span>
             <% if (img) { %>
               <img src="<%= img.src %>" width="<%= img.width %>" height="<%= img.height %>" loading="lazy" decoding="async" alt="<%= clone ? '' : c['case_' + n + '_title'] %>">
             <% } else { %>
               <div class="work-thumb-ph"><%= c['case_' + n + '_kind'] %></div>
             <% } %>
+            <span class="work-kind"><%= c['case_' + n + '_kind'] %></span>
           </div>
           <div class="work-body">
-            <span class="work-kind"><%= c['case_' + n + '_kind'] %></span>
             <h3><%= c['case_' + n + '_title'] %></h3>
             <p><%= c['case_' + n + '_text'] %></p>
-            <p class="work-result"><%= c['case_' + n + '_result'] %></p>
             <div class="work-tags"><span>Дизайн</span><span>Разработка</span><span>Запуск</span></div>
+            <p class="work-result"><%= c['case_' + n + '_result'] %></p>
           </div>
         </article>
         <% }) %>
@@ -198,14 +181,14 @@
   <section class="section" id="process">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow"><span class="eyebrow-num">03</span>Процесс</p>
+        <p class="eyebrow">Процесс</p>
         <h2><%= c.process_title %></h2>
         <p><%= c.process_subtitle %></p>
       </div>
       <ol class="process-list">
         <% [1,2,3,4].forEach((n) => { %>
         <li class="process-item reveal">
-          <span class="process-num">0<%= n %></span>
+          <span class="process-num"><%= String(n).padStart(2, '0') %></span>
           <div>
             <h3><%= c['step_' + n + '_title'] %></h3>
             <p><%= c['step_' + n + '_text'] %></p>
@@ -217,10 +200,10 @@
   </section>
 
   <!-- О СТУДИИ -->
-  <section class="section section-alt" id="about">
+  <section class="section section-tint" id="about">
     <div class="container about-grid">
       <div class="about-copy reveal">
-        <p class="eyebrow"><span class="eyebrow-num">04</span>О студии</p>
+        <p class="eyebrow">О студии</p>
         <h2><%= c.about_title %></h2>
         <p><%= c.about_text_1 %></p>
         <p><%= c.about_text_2 %></p>
@@ -255,10 +238,10 @@
     <div class="container">
       <div class="section-head section-head-row reveal">
         <div>
-          <p class="eyebrow"><span class="eyebrow-num">05</span>Отзывы</p>
+          <p class="eyebrow">Отзывы</p>
           <h2><%= c.reviews_title %></h2>
         </div>
-        <div class="rating-summary reveal">
+        <div class="rating-summary">
           <span class="rating-stars" aria-hidden="true">★★★★★</span>
           <span>Средняя оценка проектов — <strong>4,9 из 5</strong> по итогам опроса после запуска</span>
         </div>
@@ -285,7 +268,7 @@
   <section class="section section-contact" id="contact">
     <div class="container contact-grid">
       <div class="contact-copy reveal">
-        <p class="eyebrow"><span class="eyebrow-num">06</span>Контакты</p>
+        <p class="eyebrow">Контакты</p>
         <h2><%= c.contact_title %></h2>
         <p><%= c.contact_text %></p>
         <ul class="contact-list">
@@ -322,7 +305,7 @@
           <label for="f-message">О задаче</label>
           <textarea id="f-message" name="message" rows="4" maxlength="4000" placeholder="Что нужно сделать и к какому сроку"></textarea>
         </div>
-        <button class="btn btn-primary btn-block" type="submit"><%= c.form_submit %></button>
+        <button class="btn btn-primary btn-block btn-lg" type="submit"><%= c.form_submit %></button>
         <p class="form-consent"><%= c.form_consent %> <a href="/privacy"><%= c.footer_privacy %></a>.</p>
         <ul class="form-assurance" aria-label="Условия">
           <li>Отвечаем в течение рабочего дня</li>

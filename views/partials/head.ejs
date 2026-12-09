@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title><%= typeof seo !== 'undefined' ? seo.title : (typeof title !== 'undefined' ? title : 'Студия разработки') %></title>
   <meta name="description" content="<%= typeof seo !== 'undefined' ? seo.description : (typeof description !== 'undefined' ? description : '') %>" />
-  <meta name="theme-color" content="#0e1014" />
+  <meta name="theme-color" content="#f5f7ff" />
   <link rel="canonical" href="<%= siteUrl %><%= typeof canonical !== 'undefined' ? canonical : path %>" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
@@ -26,6 +26,8 @@
   <link rel="icon" href="/icons/favicon-16.png" sizes="16x16" type="image/png" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
 
   <link rel="preload" href="/css/site.css?v=<%= assetVersion %>" as="style" />
   <link rel="stylesheet" href="/css/site.css?v=<%= assetVersion %>" />
