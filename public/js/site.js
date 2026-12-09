@@ -149,7 +149,14 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     toTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      // Без scroll-behavior: smooth: длинный плавный скролл со страницы ниже
+      // последней секции останавливался на границе раздела «Контакты».
+      var root = document.scrollingElement || document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      root.scrollTop = 0;
+      window.scrollTo(0, 0);
+      root.style.scrollBehavior = prev;
     });
   }
 
