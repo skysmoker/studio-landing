@@ -280,6 +280,16 @@ p { margin: 0; }
   height: 2px;
   background: var(--c-accent);
 }
+.eyebrow-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--c-ink);
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-sm);
+}
 .hero-title { max-width: 15ch; text-wrap: balance; font-weight: 700; }
 /* Акцентная подчёркивающая заливка под ключевой строкой заголовка */
 .hero-title .hl {
@@ -403,6 +413,33 @@ p { margin: 0; }
   .hero-showcase { max-width: 560px; margin-inline: auto; }
 }
 
+/* --- Hero band: строка фактов внизу первого экрана --- */
+.hero-band {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: clamp(2.4rem, 4.5vw, 3.6rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--c-line);
+}
+.hero-band-facts { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin: 0; }
+.hero-band-facts div { display: flex; align-items: baseline; gap: 0.5rem; }
+.hero-band-facts dt { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700; color: var(--c-accent); }
+.hero-band-facts dd { margin: 0; font-size: 0.8rem; color: var(--c-ink-muted); }
+.hero-band-text { font-size: 0.8rem; color: var(--c-ink-muted); letter-spacing: 0.01em; }
+.hero-band-arrow {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--c-line-strong);
+  color: var(--c-ink);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.hero-band-arrow:hover { background: var(--c-accent); border-color: var(--c-accent); color: #fff; }
+
 /* --- Sections --- */
 .section { padding-block: var(--section-y); }
 .section-alt { background: var(--c-surface-alt); }
@@ -457,6 +494,21 @@ section[id], header[id] { scroll-margin-top: 84px; }
   margin-bottom: 0.6rem;
 }
 .card h3 { font-size: clamp(1.2rem, 1.8vw, 1.4rem); font-weight: 650; }
+.card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.card-top .card-icon { margin-bottom: 0; }
+.card-index {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--c-ink-muted);
+}
+/* Чистый фон блока услуг — чтобы карточки «стояли» заметнее */
+.section-services {
+  background:
+    radial-gradient(40% 40% at 100% 0%, rgba(37, 99, 235, 0.06), transparent 70%),
+    var(--c-bg);
+}
 .card p { color: var(--c-ink-soft); font-size: 0.95rem; line-height: 1.6; }
 .tag-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.2rem 0 0; }
 .tag-list li {
@@ -556,6 +608,16 @@ section[id], header[id] { scroll-margin-top: 84px; }
   background-size: 18px 18px;
 }
 .work-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+.work-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.2rem; }
+.work-tags span {
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--c-ink-muted);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface-alt);
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-sm);
+}
 .work-kind { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-accent); font-weight: 650; }
 .work-body p { color: var(--c-ink-soft); font-size: 0.92rem; }
 .work-result { margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--c-line); font-weight: 550; color: var(--c-ink) !important; font-size: 0.86rem !important; }
@@ -703,6 +765,18 @@ section[id], header[id] { scroll-margin-top: 84px; }
 }
 .review-author { font-weight: 600; font-size: 0.92rem; }
 .review-role { font-size: 0.82rem; color: var(--c-ink-muted); }
+.review-stars { font-size: 0.72rem; color: var(--c-accent); letter-spacing: 0.12em; margin-top: 0.15rem; }
+.form-assurance {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid var(--c-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+}
+.form-assurance li { display: flex; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: var(--c-ink-muted); }
+.form-assurance li::before { content: "✓"; color: var(--c-accent); font-weight: 700; }
 
 /* --- Contact --- */
 .section-contact {

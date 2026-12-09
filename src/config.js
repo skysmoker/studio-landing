@@ -12,7 +12,7 @@ function env(name, fallback = '') {
 export const config = {
   // Метка сборки: видна внизу страницы и в логе при старте.
   // Помогает убедиться, что на сервере запущена именно свежая версия кода.
-  build: '2026-12-09 / r7',
+  build: '2026-12-09 / r8',
   root: ROOT,
   isProd: env('NODE_ENV', 'development') === 'production',
   port: Number(env('PORT', '3000')),
