@@ -304,7 +304,7 @@ p { margin: 0; }
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(2.4rem, 4.5vw, 4rem) clamp(2rem, 3.5vw, 3rem);
+  padding-block: clamp(1.9rem, 3.2vw, 2.7rem) clamp(1.7rem, 2.8vw, 2.2rem);
   background: linear-gradient(180deg, var(--c-tint) 0%, #fafbff 62%, var(--c-bg) 100%);
 }
 .hero-bg { position: absolute; inset: 0; pointer-events: none; }
@@ -861,7 +861,15 @@ p { margin: 0; }
   border-top: 1px solid var(--c-line);
 }
 .contact-grid { display: grid; gap: 2.5rem; }
-@media (min-width: 920px) { .contact-grid { grid-template-columns: 0.92fr 1.08fr; align-items: start; gap: 3.5rem; } }
+@media (min-width: 920px) {
+  .contact-grid { grid-template-columns: 0.92fr 1.08fr; gap: 3.5rem; }
+  /* Левая колонка короче формы на ~156px, и «рваный» низ читался как
+     ошибка вёрстки. Растягиваем колонку и прижимаем блок «Как проходит
+     первый контакт» к нижней границе — обе колонки кончаются на одной линии. */
+  .contact-copy { display: flex; flex-direction: column; }
+  .contact-copy .contact-list { flex: 1; align-content: space-evenly; }
+  .contact-copy .contact-note { margin-top: auto; }
+}
 .contact-copy h2 { margin-bottom: 0.75rem; }
 .contact-copy p { margin-top: 1rem; color: var(--c-ink-soft); max-width: 44ch; }
 .contact-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.7rem; }
@@ -931,7 +939,6 @@ p { margin: 0; }
 .field input[aria-invalid="true"] { border-color: var(--c-danger); }
 .field-error { font-size: 0.8rem; color: var(--c-danger); min-height: 1em; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form-consent { font-size: 0.78rem; color: var(--c-ink-muted); }
 /* Согласие оформлено чекбоксом: раньше это был только текст, то есть
    согласие вменялось автоматически при отправке формы. */
 .consent {

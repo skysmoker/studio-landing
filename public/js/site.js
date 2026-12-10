@@ -1,4 +1,4 @@
-// Studio Landing — публичный скрипт (меню, слайдшоу, слайдер, кнопка «наверх», валидация формы)
+// Studio Landing — публичный скрипт (меню, слайдшоу, появление блоков, валидация формы)
 (function () {
   document.documentElement.classList.add('js');
   document.body.classList.add('js');
@@ -74,73 +74,6 @@
     showcase.addEventListener('focusout', start);
     show(0);
     start();
-  }
-
-  // Горизонтальный слайдер кейсов (по кругу: копии карточек дают бесшовную петлю)
-  var slider = document.querySelector('[data-work-slider]');
-  if (slider) {
-    var cards = slider.querySelectorAll('.work-card');
-    var half = cards.length / 2;
-
-    function step() {
-      var gap = parseFloat(getComputedStyle(slider).columnGap || getComputedStyle(slider).gap) || 16;
-      return (cards[0] ? cards[0].getBoundingClientRect().width : 320) + gap;
-    }
-    function jumpTo(left) {
-      var prev = slider.style.scrollBehavior;
-      slider.style.scrollBehavior = 'auto';
-      slider.scrollLeft = left;
-      slider.style.scrollBehavior = prev || '';
-    }
-    // если позиция вышла за первую копию — перескакиваем на эквивалентную без анимации
-    function normalize() {
-      var loop = step() * half;
-      if (slider.scrollLeft >= loop - 1) jumpTo(slider.scrollLeft - loop);
-      else if (slider.scrollLeft <= 1) jumpTo(slider.scrollLeft + loop);
-    }
-    var go = function (dir) {
-      slider.scrollBy({ left: dir * step(), behavior: 'auto' });
-      normalize();
-    };
-
-    var prev = document.querySelector('[data-work-prev]');
-    var next = document.querySelector('[data-work-next]');
-    if (prev) prev.addEventListener('click', function () { go(-1); });
-    if (next) next.addEventListener('click', function () { go(1); });
-
-    // клавиатура
-    slider.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-    });
-
-    // свайп мышью на десктопе
-    var dragging = false, startX = 0, startLeft = 0;
-    slider.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      dragging = true; startX = e.clientX; startLeft = slider.scrollLeft;
-      slider.classList.add('is-dragging');
-    });
-    window.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      slider.scrollLeft = startLeft - (e.clientX - startX);
-    });
-    var endDrag = function () {
-      if (!dragging) return;
-      dragging = false;
-      slider.classList.remove('is-dragging');
-      normalize();
-    };
-    window.addEventListener('pointerup', endDrag);
-    slider.addEventListener('pointerleave', endDrag);
-
-    // старт с первой карточки и нормализация после прокрутки колесом/тапом
-    jumpTo(0);
-    slider.addEventListener('scroll', function () {
-      var loop = step() * half;
-      if (slider.scrollLeft >= loop - 1) jumpTo(slider.scrollLeft - loop);
-      else if (slider.scrollLeft <= 1) jumpTo(slider.scrollLeft + loop);
-    }, { passive: true });
   }
 
   // Клиентская валидация формы
