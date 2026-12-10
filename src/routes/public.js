@@ -48,7 +48,7 @@ router.post('/lead', async (req, res) => {
     return res.redirect('/#contact');
   }
 
-  const { name = '', contact = '', message = '', company = '' } = req.body;
+  const { name = '', contact = '', message = '', company = '', consent = '' } = req.body;
 
   // honeypot: скрытое поле, которое заполняют только боты
   if (company.trim()) {
@@ -59,6 +59,7 @@ router.post('/lead', async (req, res) => {
   const errors = [];
   if (name.trim().length < 2) errors.push('Укажите имя (минимум 2 символа).');
   if (contact.trim().length < 3) errors.push('Укажите e-mail или телефон для связи.');
+  if (!consent) errors.push('Подтвердите согласие на обработку персональных данных.');
   if (message.length > 4000) errors.push('Сообщение слишком длинное.');
 
   if (errors.length) {

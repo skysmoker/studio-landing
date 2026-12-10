@@ -140,7 +140,7 @@ export const CONTENT_SCHEMA = [
       { key: 'contact_telegram', type: 'url', label: 'Ссылка на Telegram', value: 'https://t.me/example' },
       { key: 'contact_schedule', type: 'text', label: 'График работы', value: 'Пн–Пт, 10:00–19:00 (МСК)' },
       { key: 'form_submit', type: 'text', label: 'Кнопка отправки формы', value: 'Отправить заявку' },
-      { key: 'form_consent', type: 'textarea', label: 'Текст согласия под формой', value: 'Отправляя форму, вы соглашаетесь на обработку персональных данных в соответствии с политикой конфиденциальности.' },
+      { key: 'form_consent', type: 'textarea', label: 'Текст согласия под формой', value: 'Даю согласие на обработку персональных данных. Подробнее:' },
     ],
   },
   {

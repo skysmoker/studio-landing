@@ -156,6 +156,7 @@
   form.addEventListener('submit', function (e) {
     var name = form.elements.namedItem('name');
     var contact = form.elements.namedItem('contact');
+    var consent = form.elements.namedItem('consent');
     var valid = true;
 
     if (!name.value.trim() || name.value.trim().length < 2) {
@@ -167,6 +168,11 @@
       showError(contact, 'Укажите e-mail или телефон.');
       valid = false;
     } else showError(contact, '');
+
+    if (consent && !consent.checked) {
+      showError(consent, 'Подтвердите согласие на обработку данных.');
+      valid = false;
+    } else if (consent) showError(consent, '');
 
     if (!valid) {
       e.preventDefault();

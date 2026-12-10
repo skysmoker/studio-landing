@@ -932,6 +932,19 @@ p { margin: 0; }
 .field-error { font-size: 0.8rem; color: var(--c-danger); min-height: 1em; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-consent { font-size: 0.78rem; color: var(--c-ink-muted); }
+/* Согласие оформлено чекбоксом: раньше это был только текст, то есть
+   согласие вменялось автоматически при отправке формы. */
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--c-ink-muted);
+  cursor: pointer;
+}
+.consent input { flex: none; width: 1.05rem; height: 1.05rem; margin-top: 0.12rem; accent-color: var(--c-accent); }
+.consent a { color: var(--c-ink-soft); text-decoration: underline; text-underline-offset: 2px; }
 .form-consent a { color: var(--c-ink-soft); text-decoration: underline; text-underline-offset: 2px; }
 .form-assurance {
   list-style: none;

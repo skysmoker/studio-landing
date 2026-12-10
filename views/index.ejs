@@ -290,7 +290,11 @@
           <textarea id="f-message" name="message" rows="4" maxlength="4000" placeholder="Что нужно сделать и к какому сроку"></textarea>
         </div>
         <button class="btn btn-primary btn-block btn-lg" type="submit"><%= c.form_submit %></button>
-        <p class="form-consent"><%= c.form_consent %> <a href="/privacy"><%= c.footer_privacy %></a>.</p>
+        <label class="consent">
+          <input type="checkbox" name="consent" value="1" required />
+          <span><%= c.form_consent %> <a href="/privacy"><%= c.footer_privacy %></a>.</span>
+        </label>
+        <span class="field-error" data-error-for="consent"></span>
         <ul class="form-assurance" aria-label="Условия">
           <li>Отвечаем в течение рабочего дня</li>
           <li>Без спама и навязанных звонков</li>
