@@ -601,40 +601,12 @@ p { margin: 0; }
 }
 
 /* --- Кейсы --- */
-.slider-nav { display: none; gap: 0.5rem; flex-shrink: 0; }
-@media (min-width: 780px) { .slider-nav { display: flex; } }
-.slider-btn {
-  width: 46px; height: 46px;
-  display: grid; place-items: center;
-  border-radius: 14px;
-  border: 1px solid var(--c-line-strong);
-  background: var(--c-surface);
-  color: var(--c-ink);
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease);
-}
-.slider-btn:hover { background: var(--c-accent); border-color: var(--c-accent); color: #fff; transform: translateY(-1px); }
-.work-slider {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 88%;
-  gap: 1.2rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 0.9rem;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.work-slider::-webkit-scrollbar { display: none; }
-.work-slider.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.work-slider.is-dragging .work-card:hover { transform: none; }
-@media (min-width: 640px) { .work-slider { grid-auto-columns: 60%; } }
-@media (min-width: 960px) { .work-slider { grid-auto-columns: 42%; } }
-@media (min-width: 1180px) { .work-slider { grid-auto-columns: 38%; } }
-.work-slider:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; border-radius: var(--radius); }
-.slider-hint { margin-top: 0.6rem; font-size: 0.8rem; color: var(--c-ink-muted); }
+/* Кейсы: сетка вместо карусели. В карусели третья карточка обрезалась краем
+   и читалась как «не влезло», а не как приём. Мокапы широкие (16:10), поэтому
+   на десктопе две колонки: обложка получается крупнее, чем была в слайдере
+   (≈555px против 480px), и доминирует над подписью. */
+.work-grid { display: grid; gap: clamp(1rem, 2vw, 1.5rem); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .work-card {
   scroll-snap-align: start;
   background: var(--c-surface);
