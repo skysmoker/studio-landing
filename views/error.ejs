@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/css/site.css?v=<%= assetVersion %>" />
 </head>
 <body>
+  <% if (typeof c !== 'undefined' && c.brand_name) { %><%- include('partials/header') %><% } %>
   <main class="error-page">
     <div class="error-inner">
       <span class="error-code"><%= status %></span>

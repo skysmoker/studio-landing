@@ -7,7 +7,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import { config } from './config.js';
 import { db } from './db.js';
-import { ensureContentSeeded, ensureSettingsSeeded } from './lib/content.js';
+import { ensureContentSeeded, ensureSettingsSeeded, loadContent } from './lib/content.js';
 import { createSessionStore } from './lib/session-store.js';
 import { csrfMiddleware } from './lib/csrf.js';
 import publicRoutes from './routes/public.js';
@@ -106,11 +106,19 @@ app.use(csrfMiddleware);
 app.use('/', publicRoutes);
 app.use('/admin', adminRoutes);
 
+// Страница ошибки тоже показывает шапку с навигацией. Контент может быть
+// недоступен (например, при сбое БД), поэтому подставляем пустой объект —
+// шаблон в этом случае просто не выводит меню.
+function safeContent() {
+  try { return loadContent(); } catch { return {}; }
+}
+
 app.use((req, res) => {
   res.status(404).render('error', {
     status: 404,
     title: 'Страница не найдена',
     message: 'Возможно, адрес устарел или в нём опечатка.',
+    c: safeContent(),
   });
 });
 
@@ -121,6 +129,7 @@ app.use((err, req, res, next) => {
     status: err.status || 500,
     title: 'Ошибка сервера',
     message: 'Что-то пошло не так. Попробуйте обновить страницу позже.',
+    c: safeContent(),
   });
 });
 

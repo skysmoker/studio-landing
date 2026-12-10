@@ -1,3 +1,9 @@
+<%
+  // На внутренних страницах якорей главной не существует, поэтому ссылки
+  // должны вести на «/#секция». На главной оставляем чистый якорь, чтобы
+  // не перезагружать страницу ради прокрутки.
+  const navPrefix = (typeof path !== 'undefined' && path === '/') ? '' : '/';
+%>
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="<%= c.brand_name %> <%= c.brand_tag %> — на главную">
@@ -15,27 +21,27 @@
     </a>
 
     <nav class="main-nav" aria-label="Основная навигация">
-      <a href="#services"><%= c.nav_services %></a>
-      <a href="#work"><%= c.nav_work %></a>
-      <a href="#process"><%= c.nav_process %></a>
-      <a href="#about"><%= c.nav_about %></a>
-      <a href="#contact"><%= c.nav_contacts %></a>
+      <a href="<%= navPrefix %>#services"><%= c.nav_services %></a>
+      <a href="<%= navPrefix %>#work"><%= c.nav_work %></a>
+      <a href="<%= navPrefix %>#process"><%= c.nav_process %></a>
+      <a href="<%= navPrefix %>#about"><%= c.nav_about %></a>
+      <a href="<%= navPrefix %>#contact"><%= c.nav_contacts %></a>
     </nav>
 
     <div class="header-actions">
-      <a class="header-phone" href="#contact">Ответим в течение дня</a>
-      <a class="btn btn-primary btn-sm" href="#contact"><%= c.nav_cta %></a>
+      <a class="header-phone" href="<%= navPrefix %>#contact">Ответим в течение дня</a>
+      <a class="btn btn-primary btn-sm" href="<%= navPrefix %>#contact"><%= c.nav_cta %></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
         <span></span><span></span>
       </button>
     </div>
   </div>
   <div class="mobile-nav" id="mobile-nav" hidden>
-    <a href="#services"><%= c.nav_services %></a>
-    <a href="#work"><%= c.nav_work %></a>
-    <a href="#process"><%= c.nav_process %></a>
-    <a href="#about"><%= c.nav_about %></a>
-    <a href="#contact"><%= c.nav_contacts %></a>
-    <a class="btn btn-primary" href="#contact"><%= c.nav_cta %></a>
+    <a href="<%= navPrefix %>#services"><%= c.nav_services %></a>
+    <a href="<%= navPrefix %>#work"><%= c.nav_work %></a>
+    <a href="<%= navPrefix %>#process"><%= c.nav_process %></a>
+    <a href="<%= navPrefix %>#about"><%= c.nav_about %></a>
+    <a href="<%= navPrefix %>#contact"><%= c.nav_contacts %></a>
+    <a class="btn btn-primary" href="<%= navPrefix %>#contact"><%= c.nav_cta %></a>
   </div>
 </header>
