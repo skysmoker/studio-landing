@@ -7,7 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(__dirname, '..', 'public', 'img');
 fs.mkdirSync(outDir, { recursive: true });
 
-const FONT = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+const FONT = "Manrope, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 const MONO = "ui-monospace, 'Cascadia Mono', Consolas, monospace";
 
 function frame({ w = 1200, h = 750, bg1 = '#eef0f7', bg2 = '#dfe3f2', accent = '#3f51c9' }) {
@@ -25,17 +25,33 @@ function frame({ w = 1200, h = 750, bg1 = '#eef0f7', bg2 = '#dfe3f2', accent = '
   <rect width="${w}" height="${h}" fill="url(#bg)"/>`;
 }
 
-function windowChrome(x, y, w, h, radius = 16) {
-  return `<g filter="url(#shadow)">
+function windowChrome(x, y, w, h, radius = 16, style = 'mac', label = '') {
+  const bar = 38;
+  let g = `<g filter="url(#shadow)">
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="#ffffff"/>
-    <rect x="${x}" y="${y}" width="${w}" height="38" rx="${radius}" fill="#f4f5f9"/>
-    <rect x="${x}" y="${y + 30}" width="${w}" height="8" fill="#f4f5f9"/>
-    <line x1="${x}" y1="${y + 38}" x2="${x + w}" y2="${y + 38}" stroke="#e6e8ef"/>
-    <circle cx="${x + 22}" cy="${y + 19}" r="5" fill="#d3d6e0"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${bar}" rx="${radius}" fill="#f4f5f9"/>
+    <rect x="${x}" y="${y + bar - 8}" width="${w}" height="8" fill="#f4f5f9"/>
+    <line x1="${x}" y1="${y + bar}" x2="${x + w}" y2="${y + bar}" stroke="#e6e8ef"/>`;
+  if (style === 'win') {
+    // Windows-приложение: заголовок слева, кнопки справа — без «яблочных» точек
+    g += `<rect x="${x + 14}" y="${y + 12}" width="14" height="14" rx="4" fill="url(#accent)"/>`;
+    g += `<text x="${x + 36}" y="${y + 24}" font-size="12" font-weight="600" fill="#4a5060">${label || 'Приложение'}</text>`;
+    const cx = x + w - 100;
+    g += `<line x1="${cx}" y1="${y + 20}" x2="${cx + 11}" y2="${y + 20}" stroke="#6a7183" stroke-width="1.3"/>`;
+    g += `<rect x="${cx + 22}" y="${y + 14}" width="11" height="11" fill="none" stroke="#6a7183" stroke-width="1.3"/>`;
+    g += `<path d="M${cx + 45} ${y + 14} l11 11 M${cx + 56} ${y + 14} l-11 11" stroke="#6a7183" stroke-width="1.3"/>`;
+  } else {
+    g += `<circle cx="${x + 22}" cy="${y + 19}" r="5" fill="#d3d6e0"/>
     <circle cx="${x + 40}" cy="${y + 19}" r="5" fill="#d3d6e0"/>
-    <circle cx="${x + 58}" cy="${y + 19}" r="5" fill="#d3d6e0"/>
-    <rect x="${x + 80}" y="${y + 12}" width="${w * 0.32}" height="14" rx="7" fill="#e9ebf2"/>
-  </g>`;
+    <circle cx="${x + 58}" cy="${y + 19}" r="5" fill="#d3d6e0"/>`;
+    if (label) {
+      g += `<rect x="${x + 80}" y="${y + 12}" width="${w * 0.32}" height="14" rx="7" fill="#ffffff" stroke="#e6e8ef"/>
+    <text x="${x + 92}" y="${y + 22}" font-family="${MONO}" font-size="8.5" fill="#8a90a6">${label}</text>`;
+    } else {
+      g += `<rect x="${x + 80}" y="${y + 12}" width="${w * 0.32}" height="14" rx="7" fill="#e9ebf2"/>`;
+    }
+  }
+  return g + `</g>`;
 }
 
 // Кейс 1: Windows-приложение (учёт оборудования)
@@ -44,7 +60,7 @@ function appMockup() {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="${FONT}">`;
   s += frame({ w, h, bg1: '#e7eaf6', bg2: '#d6dcf3' });
   const x = 90, y = 70, ww = 1020, wh = 610;
-  s += windowChrome(x, y, ww, wh);
+  s += windowChrome(x, y, ww, wh, 16, 'win', 'Inventory — учёт оборудования');
   // левая панель
   s += `<rect x="${x}" y="${y + 38}" width="230" height="${wh - 38}" fill="#0f1320" rx="0"/>`;
   s += `<rect x="${x}" y="${y + wh - 16}" width="230" height="16" fill="#0f1320"/>`;
@@ -93,7 +109,7 @@ function siteMockup() {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="${FONT}">`;
   s += frame({ w, h, bg1: '#e9f0ec', bg2: '#d7e6dc', accent: '#2f7d5b' });
   const x = 100, y = 80, ww = 1000, wh = 600;
-  s += windowChrome(x, y, ww, wh);
+  s += windowChrome(x, y, ww, wh, 16, 'mac', 'masterpro.ru');
   // header сайта
   s += `<rect x="${x}" y="${y + 38}" width="${ww}" height="64" fill="#ffffff"/>`;
   s += `<line x1="${x}" y1="${y + 102}" x2="${x + ww}" y2="${y + 102}" stroke="#eef0f3"/>`;
@@ -192,69 +208,139 @@ function heroSlide(kind) {
   const w = 900, h = 640;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="${FONT}">`;
   s += frame({ w, h, bg1: '#eef0f9', bg2: '#dde2f4' });
-  const x = 60, y = 60, ww = 780, wh = 520;
-  s += windowChrome(x, y, ww, wh, 18);
+  // Внешнюю рамку браузера рисует сама витрина на сайте, поэтому внутри SVG
+  // второго хрома нет — только содержимое экрана.
+  const x = 0, y = 0, ww = w, wh = h;
+  s += `<rect x="0" y="0" width="${w}" height="${h}" fill="#ffffff"/>`;
   if (kind === 'web') {
-    s += `<rect x="${x}" y="${y + 38}" width="${ww}" height="52" fill="#fff"/>`;
-    s += `<circle cx="${x + 36}" cy="${y + 64}" r="9" fill="#3f51c9"/>`;
-    s += `<rect x="${x + 54}" y="${y + 58}" width="80" height="12" rx="6" fill="#d5d9e6"/>`;
-    ['', '', '', ''].forEach((_, i) => s += `<rect x="${x + 380 + i * 70}" y="${y + 60}" width="48" height="10" rx="5" fill="#e6e8f0"/>`);
-    s += `<rect x="${x + 40}" y="${y + 120}" width="${ww - 80}" height="220" rx="14" fill="url(#accent)"/>`;
-    s += `<text x="${x + 76}" y="${y + 196}" fill="#fff" font-size="30" font-weight="700">Современный сайт</text>`;
-    s += `<text x="${x + 76}" y="${y + 230}" fill="#cfd6fb" font-size="30" font-weight="700">с быстрой загрузкой</text>`;
-    s += `<rect x="${x + 76}" y="${y + 258}" width="160" height="38" rx="9" fill="#fff"/>`;
-    s += `<text x="${x + 156}" y="${y + 282}" fill="#3f51c9" font-size="13" font-weight="700" text-anchor="middle">Подробнее</text>`;
-    for (let i = 0; i < 3; i++) {
-      const bx = x + 40 + i * 246;
-      s += `<rect x="${bx}" y="${y + 366}" width="226" height="120" rx="12" fill="#f6f7fb" stroke="#e9ebf2"/>`;
-      s += `<rect x="${bx + 18}" y="${y + 388}" width="40" height="40" rx="10" fill="#e6e9fb"/>`;
-      s += `<rect x="${bx + 18}" y="${y + 444}" width="150" height="10" rx="5" fill="#d9dce8"/>`;
-      s += `<rect x="${bx + 18}" y="${y + 462}" width="110" height="9" rx="4" fill="#e9ebf2"/>`;
-    }
+    // шапка сайта
+    s += `<rect x="0" y="0" width="${w}" height="64" fill="#ffffff"/><line x1="0" y1="64" x2="${w}" y2="64" stroke="#e8ebf3"/>`;
+    s += `<circle cx="46" cy="32" r="11" fill="#3f51c9"/>`;
+    s += `<text x="66" y="37" font-size="16" font-weight="800" fill="#16181c">Прайм</text>`;
+    ['Услуги', 'Цены', 'Филиалы', 'Контакты'].forEach((m, i) => {
+      s += `<text x="${392 + i * 84}" y="37" font-size="12.5" fill="#5a6076">${m}</text>`;
+    });
+    s += `<rect x="${w - 158}" y="16" width="122" height="32" rx="8" fill="#3f51c9"/>`;
+    s += `<text x="${w - 97}" y="37" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">Записаться</text>`;
+    // герой
+    s += `<rect x="0" y="64" width="${w}" height="300" fill="#f1f3fd"/>`;
+    s += `<text x="48" y="136" font-size="11.5" font-weight="800" fill="#3f51c9" letter-spacing="1.6">СЕТЬ МАСТЕРСКИХ · 12 ФИЛИАЛОВ</text>`;
+    s += `<text x="48" y="190" font-size="34" font-weight="800" fill="#16181c">Ремонт техники</text>`;
+    s += `<text x="48" y="230" font-size="34" font-weight="800" fill="#16181c">за один день</text>`;
+    s += `<text x="48" y="264" font-size="13" fill="#5a6076">Диагностика бесплатно, гарантия 6 месяцев</text>`;
+    s += `<rect x="48" y="288" width="162" height="42" rx="9" fill="#3f51c9"/>`;
+    s += `<text x="129" y="314" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">Выбрать филиал</text>`;
+    s += `<rect x="224" y="288" width="132" height="42" rx="9" fill="#fff" stroke="#d9def5"/>`;
+    s += `<text x="290" y="314" fill="#2a47e0" font-size="13.5" font-weight="700" text-anchor="middle">Прайс</text>`;
+    // карточка филиала
+    s += `<rect x="${w - 328}" y="112" width="280" height="204" rx="14" fill="#ffffff" stroke="#e3e7f6"/>`;
+    s += `<text x="${w - 304}" y="146" font-size="13" font-weight="700" fill="#16181c">Ближайший филиал</text>`;
+    s += `<text x="${w - 304}" y="170" font-size="11.5" fill="#6b7183">ул. Ленина, 42 · 5 минут пешком</text>`;
+    [['Замена экрана', 'от 2 500 ₽'], ['Ремонт ПК', 'от 1 200 ₽'], ['Чистка от пыли', 'от 900 ₽']].forEach((c, i) => {
+      const by = 198 + i * 40;
+      s += `<circle cx="${w - 296}" cy="${by}" r="6" fill="#e6e9fb"/>`;
+      s += `<text x="${w - 280}" y="${by + 4}" font-size="12" fill="#25272d">${c[0]}</text>`;
+      s += `<text x="${w - 68}" y="${by + 4}" font-size="12" font-weight="700" fill="#3f51c9" text-anchor="end">${c[1]}</text>`;
+    });
+    // три карточки услуг
+    [['Диагностика', 'Бесплатно, за 20 минут'], ['Ремонт', 'От 1 200 ₽, гарантия'], ['Обслуживание', 'Договор на год']].forEach((c, i) => {
+      const bx = 48 + i * 268;
+      s += `<rect x="${bx}" y="400" width="248" height="192" rx="12" fill="#ffffff" stroke="#e8ebf3"/>`;
+      s += `<rect x="${bx + 20}" y="424" width="42" height="42" rx="11" fill="#eef1ff"/>`;
+      s += `<circle cx="${bx + 41}" cy="445" r="7" fill="#3f51c9"/>`;
+      s += `<text x="${bx + 20}" y="500" font-size="14" font-weight="700" fill="#16181c">${c[0]}</text>`;
+      s += `<text x="${bx + 20}" y="524" font-size="11.5" fill="#6b7183">${c[1]}</text>`;
+      s += `<rect x="${bx + 20}" y="546" width="150" height="8" rx="4" fill="#eef0f7"/>`;
+      s += `<rect x="${bx + 20}" y="562" width="112" height="8" rx="4" fill="#eef0f7"/>`;
+    });
   } else if (kind === 'app') {
-    s += `<rect x="${x}" y="${y + 38}" width="180" height="${wh - 38}" fill="#0f1320"/>`;
-    s += `<rect x="${x}" y="${y + 58}" width="180" height="${wh - 58}" fill="#0f1320"/>`;
-    s += `<text x="${x + 20}" y="${y + 80}" fill="#fff" font-size="15" font-weight="700">Desktop App</text>`;
-    for (let i = 0; i < 5; i++) {
-      const iy = y + 112 + i * 40;
-      if (i === 0) s += `<rect x="${x + 10}" y="${iy - 16}" width="160" height="30" rx="7" fill="url(#accent)"/>`;
-      s += `<rect x="${x + 20}" y="${iy - 5}" width="12" height="12" rx="3" fill="${i === 0 ? '#fff' : '#5b6274'}"/>`;
-      s += `<rect x="${x + 40}" y="${iy - 3}" width="${70 + (i * 11) % 50}" height="9" rx="4" fill="${i === 0 ? '#dfe3fb' : '#373d4d'}"/>`;
-    }
-    s += `<text x="${x + 210}" y="${y + 86}" fill="#16181c" font-size="19" font-weight="700">Рабочая область</text>`;
-    for (let i = 0; i < 3; i++) {
-      const bx = x + 210 + i * 190;
-      s += `<rect x="${bx}" y="${y + 108}" width="172" height="76" rx="10" fill="#f6f7fb" stroke="#e9ebf2"/>`;
-      s += `<rect x="${bx + 14}" y="${y + 128}" width="60" height="9" rx="4" fill="#d9dce8"/>`;
-      s += `<rect x="${bx + 14}" y="${y + 150}" width="90" height="16" rx="4" fill="#3f51c9" opacity="0.8"/>`;
-    }
-    s += `<rect x="${x + 210}" y="${y + 206}" width="${ww - 250}" height="${wh - 244}" rx="10" fill="#fff" stroke="#e9ebf2"/>`;
-    for (let i = 0; i < 6; i++) {
-      const ry = y + 244 + i * 40;
-      s += `<line x1="${x + 230}" y1="${ry - 14}" x2="${x + ww - 60}" y2="${ry - 14}" stroke="#f0f1f6"/>`;
-      s += `<circle cx="${x + 246}" cy="${ry}" r="8" fill="#e6e9fb"/>`;
-      s += `<rect x="${x + 266}" y="${ry - 6}" width="${180 + (i * 37) % 120}" height="10" rx="5" fill="#e9ebf2"/>`;
-      s += `<rect x="${x + ww - 170}" y="${ry - 10}" width="80" height="20" rx="10" fill="#eaf6f0"/>`;
-    }
+    // боковая панель
+    s += `<rect x="0" y="0" width="200" height="${h}" fill="#0f1320"/>`;
+    s += `<rect x="20" y="26" width="18" height="18" rx="5" fill="#3f51c9"/>`;
+    s += `<text x="48" y="41" font-size="14" font-weight="700" fill="#ffffff">Inventory</text>`;
+    ['Оборудование', 'Журнал ремонтов', 'Отчёты', 'Склады', 'Настройки'].forEach((t, i) => {
+      const iy = 88 + i * 44;
+      if (i === 0) s += `<rect x="12" y="${iy - 20}" width="176" height="34" rx="8" fill="#3f51c9"/>`;
+      s += `<rect x="24" y="${iy - 6}" width="13" height="13" rx="3" fill="${i === 0 ? '#ffffff' : '#5b6274'}"/>`;
+      s += `<text x="46" y="${iy + 5}" font-size="12.5" font-weight="${i === 0 ? 600 : 400}" fill="${i === 0 ? '#ffffff' : '#9aa1b3'}">${t}</text>`;
+    });
+    s += `<line x1="12" y1="${h - 76}" x2="188" y2="${h - 76}" stroke="#252b3d"/>`;
+    s += `<circle cx="36" cy="${h - 44}" r="13" fill="#3f51c9"/>`;
+    s += `<text x="36" y="${h - 40}" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">СК</text>`;
+    s += `<text x="58" y="${h - 47}" font-size="11.5" font-weight="600" fill="#ffffff">Сергей К.</text>`;
+    s += `<text x="58" y="${h - 32}" font-size="10" fill="#7c8398">механик</text>`;
+    // заголовок раздела
+    s += `<text x="232" y="56" font-size="20" font-weight="800" fill="#16181c">Учёт оборудования</text>`;
+    s += `<text x="232" y="78" font-size="12" fill="#7a7f90">248 единиц · обновлено 5 минут назад</text>`;
+    s += `<rect x="${w - 174}" y="34" width="142" height="36" rx="9" fill="#3f51c9"/>`;
+    s += `<text x="${w - 103}" y="57" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">+ Добавить</text>`;
+    // карточки-показатели
+    [['Всего единиц', '248', '#f6f7fb'], ['На ремонте', '7', '#fbf3e2'], ['Обслужено', '92%', '#e7f4ee']].forEach((c, i) => {
+      const bx = 232 + i * 216;
+      s += `<rect x="${bx}" y="100" width="198" height="82" rx="12" fill="${c[2]}"/>`;
+      s += `<text x="${bx + 18}" y="128" font-size="11.5" fill="#6b7183">${c[0]}</text>`;
+      s += `<text x="${bx + 18}" y="166" font-size="26" font-weight="800" fill="#16181c">${c[1]}</text>`;
+    });
+    // таблица
+    s += `<rect x="232" y="202" width="${w - 264}" height="${h - 234}" rx="12" fill="#ffffff" stroke="#e9ebf2"/>`;
+    ['Оборудование', 'Цех', 'Статус'].forEach((c, i) => {
+      s += `<text x="${238 + i * 252}" y="240" font-size="10.5" font-weight="700" fill="#98a0b3" letter-spacing="0.8">${c.toUpperCase()}</text>`;
+    });
+    [['Станок ЧПУ-04', 'Цех 1', 'В работе', '#e7f4ee', '#2f7d5b'], ['Компрессор К-12', 'Цех 2', 'Ремонт', '#fbeceb', '#b4453a'], ['Пресс П-200', 'Цех 1', 'В работе', '#e7f4ee', '#2f7d5b'], ['Станок ЧПУ-07', 'Цех 3', 'ТО', '#fbf3e2', '#a66a12'], ['Насос Н-3', 'Цех 2', 'В работе', '#e7f4ee', '#2f7d5b']].forEach((r, i) => {
+      const ry = 276 + i * 58;
+      s += `<line x1="254" y1="${ry - 24}" x2="${w - 60}" y2="${ry - 24}" stroke="#f0f1f6"/>`;
+      s += `<text x="238" y="${ry}" font-size="13" font-weight="600" fill="#25272d">${r[0]}</text>`;
+      s += `<text x="490" y="${ry}" font-size="12" fill="#7a7f90">${r[1]}</text>`;
+      s += `<rect x="742" y="${ry - 14}" width="92" height="24" rx="12" fill="${r[3]}"/>`;
+      s += `<text x="788" y="${ry + 2}" font-size="11" font-weight="600" fill="${r[4]}" text-anchor="middle">${r[2]}</text>`;
+    });
   } else {
-    // bot
-    s += `<rect x="${x + 40}" y="${y + 80}" width="320" height="${wh - 140}" rx="20" fill="#3f51c9"/>`;
-    s += `<circle cx="${x + 200}" cy="${y + 180}" r="340" fill="#fff" opacity="0.05"/>`;
-    s += `<text x="${x + 76}" y="${y + 210}" fill="#fff" font-size="26" font-weight="700">Бот, который</text>`;
-    s += `<text x="${x + 76}" y="${y + 246}" fill="#dfe3fb" font-size="26" font-weight="700">не теряет заявки</text>`;
-    for (let i = 0; i < 3; i++) {
-      s += `<rect x="${x + 76}" y="${y + 290 + i * 46}" width="${200 - i * 20}" height="30" rx="9" fill="#ffffff" opacity="${0.9 - i * 0.15}"/>`;
-    }
-    const cx = x + 430, cw = ww - 470;
-    for (let i = 0; i < 5; i++) {
-      const isUser = i % 2 === 1;
-      const by = y + 100 + i * 74;
-      const bw = isUser ? cw - 120 : cw - 60;
-      const bx = isUser ? cx + cw - bw : cx;
-      s += `<rect x="${bx}" y="${by}" width="${bw}" height="52" rx="12" fill="${isUser ? '#3f51c9' : '#f4f5fa'}"/>`;
-      s += `<rect x="${bx + 16}" y="${by + 18}" width="${bw * 0.6}" height="8" rx="4" fill="${isUser ? '#dfe3fb' : '#d9dce8'}"/>`;
-      s += `<rect x="${bx + 16}" y="${by + 32}" width="${bw * 0.35}" height="7" rx="3" fill="${isUser ? '#c7cffa' : '#e6e8f0'}"/>`;
-    }
+    // Telegram-бот: панель с оффером + окно чата
+    s += `<rect x="0" y="0" width="330" height="${h}" fill="#1f2d8c"/>`;
+    s += `<circle cx="330" cy="0" r="250" fill="#ffffff" opacity="0.06"/>`;
+    s += `<text x="40" y="128" font-size="11.5" font-weight="800" fill="#aeb9ff" letter-spacing="1.6">TELEGRAM-БОТ</text>`;
+    s += `<text x="40" y="182" font-size="27" font-weight="800" fill="#ffffff">Заказы без</text>`;
+    s += `<text x="40" y="216" font-size="27" font-weight="800" fill="#ffffff">оператора</text>`;
+    s += `<text x="40" y="250" font-size="12.5" fill="#c3cbf5">Корзина, оплата и время доставки</text>`;
+    [['Приём заказа', 'за 40 секунд'], ['Оплата', 'картой прямо в чате'], ['Уведомления', 'в рабочий чат']].forEach((b, i) => {
+      const by = 312 + i * 62;
+      s += `<circle cx="48" cy="${by - 4}" r="9" fill="#3b5bfd"/>`;
+      s += `<path d="M44 ${by - 4} l3 3 6-6" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
+      s += `<text x="68" y="${by}" font-size="13" font-weight="700" fill="#ffffff">${b[0]}</text>`;
+      s += `<text x="68" y="${by + 17}" font-size="11.5" fill="#a9b3e8">${b[1]}</text>`;
+    });
+    s += `<line x1="40" y1="${h - 74}" x2="290" y2="${h - 74}" stroke="#3a48a8"/>`;
+    s += `<text x="40" y="${h - 42}" font-size="11.5" fill="#8f9ada">1 248 заказов в месяц</text>`;
+    // окно чата
+    const cx = 380, cw = w - 420;
+    s += `<rect x="${cx}" y="36" width="${cw}" height="${h - 72}" rx="18" fill="#ffffff" filter="url(#shadow)"/>`;
+    s += `<rect x="${cx}" y="36" width="${cw}" height="66" rx="18" fill="#3b5bfd"/>`;
+    s += `<rect x="${cx}" y="84" width="${cw}" height="18" fill="#3b5bfd"/>`;
+    s += `<circle cx="${cx + 34}" cy="69" r="17" fill="#ffffff" opacity="0.18"/>`;
+    s += `<text x="${cx + 34}" y="74" font-size="15" fill="#fff" text-anchor="middle">✈</text>`;
+    s += `<text x="${cx + 60}" y="65" font-size="13.5" font-weight="700" fill="#ffffff">Доставка кофе</text>`;
+    s += `<text x="${cx + 60}" y="82" font-size="10.5" fill="#cfd6fb">бот · онлайн</text>`;
+    // сообщения
+    let by = 128;
+    [['bot', 'Привет! Соберём заказ за минуту.'], ['bot', 'Что доставить?'], ['user', 'Кофе в зёрнах, 1 кг'], ['bot', 'Готово. Когда удобно привезти?']].forEach(([who, text]) => {
+      const isUser = who === 'user';
+      const tw = Math.min(cw - 70, text.length * 7.1 + 30);
+      const bx = isUser ? cx + cw - 20 - tw : cx + 20;
+      s += `<rect x="${bx}" y="${by}" width="${tw}" height="38" rx="12" fill="${isUser ? '#3b5bfd' : '#f2f4fa'}"/>`;
+      s += `<text x="${bx + 14}" y="${by + 24}" font-size="12" fill="${isUser ? '#ffffff' : '#25272d'}">${text}</text>`;
+      by += 48;
+    });
+    // кнопки выбора времени
+    ['09:00–11:00', '11:00–13:00'].forEach((t) => {
+      s += `<rect x="${cx + 20}" y="${by}" width="${cw - 40}" height="38" rx="9" fill="#ffffff" stroke="#c9d2f7" stroke-width="1.3"/>`;
+      s += `<text x="${cx + cw / 2}" y="${by + 24}" font-size="12" font-weight="600" fill="#2a47e0" text-anchor="middle">${t}</text>`;
+      by += 46;
+    });
+    // поле ввода
+    s += `<rect x="${cx + 20}" y="${h - 106}" width="${cw - 76}" height="36" rx="18" fill="#f2f4fa"/>`;
+    s += `<text x="${cx + 38}" y="${h - 83}" font-size="11.5" fill="#98a0b3">Сообщение…</text>`;
+    s += `<circle cx="${cx + cw - 38}" cy="${h - 88}" r="18" fill="#3b5bfd"/>`;
+    s += `<path d="M${cx + cw - 44} ${h - 88} l12 -4 -8 10 -1.6 -4.4z" fill="#fff"/>`;
   }
   s += `</svg>`;
   return s;
@@ -266,7 +352,7 @@ function supportMockup() {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="${FONT}">`;
   s += frame({ w, h, bg1: '#ece9f6', bg2: '#ded8f0', accent: '#6a4fbf' });
   const x = 90, y = 70, ww = 1020, wh = 610;
-  s += windowChrome(x, y, ww, wh);
+  s += windowChrome(x, y, ww, wh, 16, 'mac', 'support.studio.app/queue');
   const nav = 200;
   s += `<rect x="${x}" y="${y + 38}" width="${nav}" height="${wh - 38}" fill="#211a3a"/>`;
   s += `<rect x="${x}" y="${y + wh - 16}" width="${nav}" height="16" fill="#211a3a"/>`;
@@ -309,7 +395,7 @@ function warehouseMockup() {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="${FONT}">`;
   s += frame({ w, h, bg1: '#e7f0f2', bg2: '#d3e6ea', accent: '#0f8a9c' });
   const x = 110, y = 80, ww = 980, wh = 590;
-  s += windowChrome(x, y, ww, wh);
+  s += windowChrome(x, y, ww, wh, 16, 'win', 'Склад — приёмка и отгрузка');
   s += `<text x="${x + 32}" y="${y + 84}" fill="#132326" font-size="21" font-weight="700">Приёмка и отгрузка</text>`;
   s += `<rect x="${x + ww - 190}" y="${y + 60}" width="160" height="36" rx="8" fill="url(#accent)"/>`;
   s += `<text x="${x + ww - 110}" y="${y + 83}" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">Сканировать</text>`;
@@ -348,7 +434,7 @@ function courseMockup() {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="${FONT}">`;
   s += frame({ w, h, bg1: '#fbeee6', bg2: '#f4ddd0', accent: '#d9642e' });
   const x = 110, y = 80, ww = 980, wh = 590;
-  s += windowChrome(x, y, ww, wh);
+  s += windowChrome(x, y, ww, wh, 16, 'mac', 'bots-course.ru');
   // hero лендинга
   s += `<rect x="${x}" y="${y + 38}" width="${ww}" height="${wh - 38}" fill="#fffdfb"/>`;
   s += `<text x="${x + 48}" y="${y + 104}" fill="#6b4433" font-size="12" font-weight="700" letter-spacing="1">ПРАКТИЧЕСКИЙ КУРС</text>`;

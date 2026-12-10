@@ -6,6 +6,7 @@
       <a class="btn btn-primary btn-sm footer-cta" href="#contact"><%= c.nav_cta %></a>
     </div>
     <div class="footer-links">
+      <p class="footer-col-title">Навигация</p>
       <a href="/#services">Услуги</a>
       <a href="/#work">Кейсы</a>
       <a href="/#process">Процесс</a>
@@ -13,6 +14,7 @@
       <a href="/#contact">Контакты</a>
     </div>
     <div class="footer-links">
+      <p class="footer-col-title">Связаться</p>
       <% if (c.contact_email) { %><a href="mailto:<%= c.contact_email %>"><%= c.contact_email %></a><% } %>
       <% if (c.contact_phone) { %><a href="tel:<%= c.contact_phone.replace(/[^+\d]/g, '') %>"><%= c.contact_phone %></a><% } %>
       <% if (c.contact_telegram) { %><a href="<%= c.contact_telegram %>" rel="noopener">Telegram</a><% } %>
