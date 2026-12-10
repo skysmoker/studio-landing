@@ -68,7 +68,7 @@
 
   --container: 1220px;
   --gutter: clamp(1.15rem, 4vw, 2.5rem);
-  --section-y: clamp(3.6rem, 7.5vw, 6.5rem);
+  --section-y: clamp(2.9rem, 5.4vw, 5rem);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -539,7 +539,12 @@ p { margin: 0; }
 
 /* --- Sections --- */
 .section { position: relative; padding-block: var(--section-y); }
-.section-tint { background: linear-gradient(180deg, var(--c-bg), var(--c-tint) 18%, var(--c-tint) 82%, var(--c-bg)); }
+/* Полоса секции: сплошной светлый фон с тонкими границами вместо еле
+   заметного градиента. Так блоки визуально отделены, но без пестроты. */
+.section-tint {
+  background: var(--c-tint);
+  border-block: 1px solid var(--c-line);
+}
 .section[id], header[id] { scroll-margin-top: 90px; }
 .section-head { max-width: 62ch; margin-bottom: clamp(2.2rem, 4vw, 3.2rem); }
 .section-head p:not(.eyebrow) { margin-top: 0.9rem; color: var(--c-ink-soft); font-size: 1.02rem; }
@@ -888,6 +893,11 @@ p { margin: 0; }
 .contact-copy h2 { margin-bottom: 0.75rem; }
 .contact-copy p { margin-top: 1rem; color: var(--c-ink-soft); max-width: 44ch; }
 .contact-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.7rem; }
+@media (min-width: 560px) {
+  /* Четыре способа связи в столбик делали колонку вдвое выше формы.
+     Сетка 2×2 выравнивает композицию и читается быстрее. */
+  .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .contact-list li {
   display: flex;
   flex-direction: column;
