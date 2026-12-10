@@ -1011,6 +1011,9 @@ p { margin: 0; }
 .footer-privacy { color: rgba(255, 255, 255, 0.55); font-size: 0.82rem; }
 .footer-privacy:hover { color: #fff; }
 
+/* Меню открыто — фон не прокручивается */
+body.nav-open { overflow: hidden; }
+
 /* общее правило: атрибут hidden всегда скрывает элемент */
 [hidden] { display: none !important; }
 

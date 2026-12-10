@@ -5,22 +5,51 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Мобильное меню
+  // Мобильное меню: открытие/закрытие, Esc, клик вне, блокировка скролла
+  // фона и удержание фокуса внутри меню, пока оно открыто.
   var toggle = document.querySelector('.nav-toggle');
   var mobileNav = document.getElementById('mobile-nav');
   if (toggle && mobileNav) {
-    toggle.addEventListener('click', function () {
-      var open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      toggle.setAttribute('aria-label', open ? 'Открыть меню' : 'Закрыть меню');
-      mobileNav.hidden = open;
-    });
+    var isOpen = function () { return toggle.getAttribute('aria-expanded') === 'true'; };
+
+    var setOpen = function (open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      mobileNav.hidden = !open;
+      document.body.classList.toggle('nav-open', open);
+      if (open) {
+        var first = mobileNav.querySelector('a');
+        if (first) first.focus();
+      }
+    };
+
+    toggle.addEventListener('click', function () { setOpen(!isOpen()); });
+
     mobileNav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Открыть меню');
-        mobileNav.hidden = true;
-      });
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') {
+        setOpen(false);
+        toggle.focus();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      // фокус ходит по кругу: кнопка-бургер и ссылки меню
+      var items = [toggle].concat(Array.prototype.slice.call(mobileNav.querySelectorAll('a')));
+      var i = items.indexOf(document.activeElement);
+      if (i === -1) return;
+      e.preventDefault();
+      var next = e.shiftKey ? (i - 1 + items.length) % items.length : (i + 1) % items.length;
+      items[next].focus();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!isOpen()) return;
+      if (mobileNav.contains(e.target) || toggle.contains(e.target)) return;
+      setOpen(false);
     });
   }
 
